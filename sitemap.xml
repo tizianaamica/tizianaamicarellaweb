@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://tizianaamica.com/</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://tizianaamica.com/tiziana-amicarella.jpeg</image:loc>
-      <image:title>Tiziana Amicarella - Senior Developer Engineer, Software Developer, Backend Developer, Full Stack Developer, Node.js, React, PostgreSQL, Microservices</image:title>
+      <image:loc>https://tizianaamica.com/tiziana-amicarella-avatar.jpg</image:loc>
+      <image:title>Tiziana Amicarella - Backend &amp; Full-Stack Developer (Node.js)</image:title>
       <image:caption>Tiziana Amicarella profile photo</image:caption>
     </image:image>
   </url>

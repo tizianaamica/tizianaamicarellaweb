@@ -1,13 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // --- Language Toggle & Persistence ---
   const langBtn = document.getElementById("langToggle");
   const enText = langBtn?.querySelector(".en-text");
   const esText = langBtn?.querySelector(".es-text");
 
-  // Variables for captcha
   let num1, num2, captchaAnswer;
 
-  // Load saved language
   const savedLang = localStorage.getItem("site_language") || "en";
   if (savedLang === "es") {
     setLanguage("es");
@@ -54,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- Mobile Hamburger Menu ---
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const sideNav = document.querySelector(".side-nav");
   const navLinks = document.querySelectorAll(".side-nav a");
@@ -79,7 +75,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- Scroll Active Menu Link ---
   const sections = document.querySelectorAll("section");
 
   window.addEventListener("scroll", () => {
@@ -89,7 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const sectionTop = section.offsetTop;
       const sectionHeight = section.clientHeight;
 
-      // Adjust threshold as needed
       if (pageYOffset >= sectionTop - 200) {
         current = section.getAttribute("id");
       }
@@ -103,7 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // --- Form Submission & Anti-Spam Logic ---
   const contactForm = document.getElementById("contactForm");
   const captchaLabel = document.getElementById("captchaLabel");
   const captchaInput = document.getElementById("captchaInput");
@@ -116,20 +109,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (contactForm) {
-    // Initial generation
     generateCaptcha();
 
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // Honeypot check
       const honeypot = contactForm.querySelector('input[name="_honey"]');
       if (honeypot && honeypot.value !== "") {
-        console.warn("Bot detected via honeypot");
-        return; // Silently abort
+        return;
       }
 
-      // Math captcha check
       if (parseInt(captchaInput.value) !== captchaAnswer) {
         const isEs = document.body.classList.contains("lang-es-active");
         alert(
@@ -144,44 +133,67 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const btn = contactForm.querySelector("button");
       const originalHTML = btn.innerHTML;
+      const isEs = document.body.classList.contains("lang-es-active");
 
-      // Extract form data
-      const name = contactForm.querySelector('input[name="name"]').value;
-      const email = contactForm.querySelector('input[name="email"]').value;
-      const message = contactForm.querySelector(
-        'textarea[name="message"]',
-      ).value;
+      const name = contactForm.querySelector('input[name="name"]').value.trim();
+      const email = contactForm.querySelector('input[name="email"]').value.trim();
+      const message = contactForm
+        .querySelector('textarea[name="message"]')
+        .value.trim();
 
-      // Build Gmail compose link
-      const subject = encodeURIComponent(`Contact from portfolio: ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-      );
+      btn.disabled = true;
+      btn.innerHTML = isEs ? "Enviando..." : "Sending...";
 
-      // Open Gmail specifically in a new tab
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=dev.tiziana@gmail.com&su=${subject}&body=${body}`;
-      window.open(gmailUrl, "_blank");
+      try {
+        const response = await fetch(
+          "https://formsubmit.co/ajax/dev.tiziana@gmail.com",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              message,
+              _replyto: email,
+              _subject: `Contacto desde tizianaamica.com: ${name}`,
+              _template: "table",
+              _captcha: "false",
+            }),
+          },
+        );
+        const data = await response.json();
+        if (!response.ok || String(data.success) !== "true") {
+          throw new Error(data.message || "Send failed");
+        }
 
-      btn.innerHTML = "Opening Client... / Abriendo...";
-      btn.style.backgroundColor = "#10b981"; // Success green
-
-      setTimeout(() => {
         contactForm.reset();
         generateCaptcha();
-        btn.innerHTML = originalHTML;
-        btn.style.backgroundColor = "";
-      }, 3000);
+        btn.innerHTML = isEs ? "¡Mensaje enviado!" : "Message sent!";
+        btn.style.backgroundColor = "#10b981";
+      } catch (error) {
+        console.error(error);
+        btn.innerHTML = isEs
+          ? "No se pudo enviar. Escríbeme a dev.tiziana@gmail.com"
+          : "Could not send. Email me at dev.tiziana@gmail.com";
+        btn.style.backgroundColor = "#dc2626";
+      } finally {
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.style.backgroundColor = "";
+          btn.disabled = false;
+        }, 4000);
+      }
     });
   }
 
-  // --- Cookie Banner Logic ---
   const cookieBanner = document.getElementById("cookieBanner");
   const acceptCookiesBtn = document.getElementById("acceptCookies");
 
   if (cookieBanner && acceptCookiesBtn) {
-    // Check if user already accepted
     if (!localStorage.getItem("cookies_accepted")) {
-      // Show banner after a short delay
       setTimeout(() => {
         cookieBanner.classList.add("show");
       }, 1000);
@@ -193,7 +205,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- Back to Top ---
   const backToTopBtn = document.getElementById("backToTop");
 
   if (backToTopBtn) {
