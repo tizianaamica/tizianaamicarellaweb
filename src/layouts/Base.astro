@@ -1,0 +1,148 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+import { site, ui, paths, type Lang } from "../data/content";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Same page in the other language. */
+  altPath: string;
+}
+
+const { lang, title, description, altPath } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === "en" ? "es" : "en";
+const pageTitle = title ?? t.metaTitle;
+const pageDesc = description ?? t.metaDescription;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const altUrl = new URL(altPath, site.url).href;
+const enUrl = lang === "en" ? canonical : altUrl;
+const esUrl = lang === "es" ? canonical : altUrl;
+const home = paths.home[lang];
+const ogImage = new URL(site.photo, site.url).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Backend & Full-Stack Developer (Node.js)",
+  url: site.url,
+  image: ogImage,
+  email: `mailto:${site.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "A Coruña", addressCountry: "ES" },
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: ["Node.js", "TypeScript", "NestJS", "React", "Microservices", "PostgreSQL", "Oracle PL/SQL", "Legacy Modernization"],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#f4f9fa" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === "en" ? "en_GB" : "es_ES"} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
+      {t.skip}
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur" transition:persist>
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+        <a href={home} class="flex items-center gap-2 font-bold tracking-tight">
+          <span class="grid size-9 place-items-center rounded-xl bg-deep font-mono text-sm text-white">TA</span>
+          <span class="hidden sm:inline">Tiziana Amicarella</span>
+        </a>
+        <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+          <a class="rounded-lg px-3 py-2 text-sm text-muted hover:text-brand" href={`${home}#experience`}>{t.nav.experience}</a>
+          <a class="rounded-lg px-3 py-2 text-sm text-muted hover:text-brand" href={`${home}#projects`}>{t.nav.projects}</a>
+          <a class="rounded-lg px-3 py-2 text-sm text-muted hover:text-brand" href={`${home}#skills`}>{t.nav.skills}</a>
+          <a class="rounded-lg px-3 py-2 text-sm text-muted hover:text-brand" href={`${home}#contact`}>{t.nav.contact}</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a
+            href={altPath}
+            hreflang={other}
+            lang={other}
+            aria-label={t.switchLangLabel}
+            title={t.switchLangLabel}
+            class="rounded-lg border border-line bg-white px-3 py-1.5 font-mono text-xs font-semibold hover:border-brand hover:text-brand"
+          >{t.switchLang}</a>
+          <a href={`${home}#contact`} class="btn-primary hidden px-4 py-1.5 text-sm sm:inline-flex">{t.ctaContact}</a>
+        </div>
+      </div>
+      <nav aria-label="Mobile" class="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
+        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#experience`}>{t.nav.experience}</a>
+        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#projects`}>{t.nav.projects}</a>
+        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#skills`}>{t.nav.skills}</a>
+        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#contact`}>{t.nav.contact}</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} {site.name}. {t.footer}</p>
+        <div class="flex gap-4">
+          <a class="hover:text-brand" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="hover:text-brand" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="hover:text-brand" href="/privacy.html">{lang === "en" ? "Privacy" : "Privacidad"}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function initReveal() {
+        const els = document.querySelectorAll<HTMLElement>(".reveal:not(.is-visible)");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.12 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+      document.addEventListener("astro:page-load", initReveal);
+    </script>
+  </body>
+</html>

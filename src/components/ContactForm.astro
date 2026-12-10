@@ -1,0 +1,94 @@
+---
+import { ui, site, type Lang } from "../data/content";
+const { lang } = Astro.props as { lang: Lang };
+const f = ui[lang].form;
+const input = "w-full rounded-xl border border-line bg-paper px-4 py-2.5 outline-none focus:border-brand focus:bg-white";
+---
+
+<form
+  class="contact-form flex flex-col gap-3"
+  data-endpoint={`https://formsubmit.co/ajax/${site.email}`}
+  data-msgs={JSON.stringify({ sending: f.sending, sent: f.sent, error: f.error, wrong: f.wrongCaptcha, captcha: f.captcha })}
+>
+  <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <label class="sr-only" for={`name-${lang}`}>{f.name}</label>
+  <input id={`name-${lang}`} class={input} type="text" name="name" placeholder={f.name} required autocomplete="name" />
+  <label class="sr-only" for={`email-${lang}`}>{f.email}</label>
+  <input id={`email-${lang}`} class={input} type="email" name="email" placeholder={f.email} required autocomplete="email" />
+  <label class="sr-only" for={`msg-${lang}`}>{f.message}</label>
+  <textarea id={`msg-${lang}`} class={input} name="message" rows="4" placeholder={f.message} required></textarea>
+  <div class="flex items-center gap-3">
+    <label class="captcha-label text-sm text-muted" for={`captcha-${lang}`}>{f.captcha}</label>
+    <input id={`captcha-${lang}`} class={`${input} max-w-28`} type="number" name="captcha" placeholder={f.result} required />
+  </div>
+  <label class="flex items-start gap-2 text-sm text-muted">
+    <input type="checkbox" required class="mt-1 accent-brand" />
+    <span>{f.consent} <a class="text-brand underline" href="/privacy.html" target="_blank">{f.privacy}</a>.</span>
+  </label>
+  <button type="submit" class="btn-primary justify-center">{f.send}</button>
+  <p class="form-status min-h-5 text-sm" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLFormElement>("form.contact-form").forEach((form) => {
+      const msgs = JSON.parse(form.dataset.msgs ?? "{}");
+      const label = form.querySelector<HTMLLabelElement>(".captcha-label")!;
+      const status = form.querySelector<HTMLParagraphElement>(".form-status")!;
+      const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      let answer = 0;
+      const newCaptcha = () => {
+        const a = Math.floor(Math.random() * 10) + 1;
+        const b = Math.floor(Math.random() * 10) + 1;
+        answer = a + b;
+        label.textContent = `${msgs.captcha}: ${a} + ${b} = ?`;
+      };
+      newCaptcha();
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        if (String(data.get("_honey") ?? "") !== "") return;
+        if (Number(data.get("captcha")) !== answer) {
+          status.textContent = msgs.wrong;
+          status.className = "form-status min-h-5 text-sm text-red-600";
+          newCaptcha();
+          return;
+        }
+        const name = String(data.get("name")).trim();
+        const email = String(data.get("email")).trim();
+        const message = String(data.get("message")).trim();
+        btn.disabled = true;
+        status.className = "form-status min-h-5 text-sm text-muted";
+        status.textContent = msgs.sending;
+        try {
+          const res = await fetch(form.dataset.endpoint!, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              name,
+              email,
+              message,
+              _replyto: email,
+              _subject: `Contacto desde tizianaamica.com: ${name}`,
+              _template: "table",
+              _captcha: "false",
+            }),
+          });
+          const json = await res.json();
+          if (!res.ok || String(json.success) !== "true") throw new Error(json.message || "Send failed");
+          form.reset();
+          newCaptcha();
+          status.className = "form-status min-h-5 text-sm text-emerald-700";
+          status.textContent = msgs.sent;
+        } catch (err) {
+          console.error(err);
+          status.className = "form-status min-h-5 text-sm text-red-600";
+          status.textContent = msgs.error;
+        } finally {
+          btn.disabled = false;
+        }
+      };
+    });
+  });
+</script>
