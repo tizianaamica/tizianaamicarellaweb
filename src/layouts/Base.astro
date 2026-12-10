@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
+import Icon from "../components/Icon.astro";
 import { site, ui, paths, type Lang } from "../data/content";
 
 interface Props {
@@ -13,7 +14,6 @@ interface Props {
 
 const { lang, title, description, altPath } = Astro.props;
 const t = ui[lang];
-const other: Lang = lang === "en" ? "es" : "en";
 const pageTitle = title ?? t.metaTitle;
 const pageDesc = description ?? t.metaDescription;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -45,7 +45,7 @@ const jsonLd = {
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#f4f9fa" />
+    <meta name="theme-color" content="#eef3f5" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="es" href={esUrl} />
@@ -64,7 +64,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -75,34 +75,38 @@ const jsonLd = {
       {t.skip}
     </a>
 
-    <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur" transition:persist>
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <a href={home} class="flex items-center gap-2 font-bold tracking-tight">
-          <span class="grid size-9 place-items-center rounded-xl bg-deep font-mono text-sm text-white">TA</span>
-          <span class="hidden sm:inline">Tiziana Amicarella</span>
+    <header class="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2.5">
+        <a href={home} class="flex items-center gap-2.5">
+          <span class="grid size-9 place-items-center rounded-xl bg-brand font-display text-sm font-extrabold text-white">TA</span>
+          <span class="leading-tight">
+            <span class="block font-display text-sm font-bold">Tiziana Amicarella</span>
+            <span class="block text-xs text-muted">Backend &amp; Full-Stack Dev</span>
+          </span>
         </a>
         <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
-          <a class="rounded-lg px-3 py-2 text-sm text-muted hover:text-brand" href={`${home}#experience`}>{t.nav.experience}</a>
-          <a class="rounded-lg px-3 py-2 text-sm text-muted hover:text-brand" href={`${home}#projects`}>{t.nav.projects}</a>
-          <a class="rounded-lg px-3 py-2 text-sm text-muted hover:text-brand" href={`${home}#skills`}>{t.nav.skills}</a>
-          <a class="rounded-lg px-3 py-2 text-sm text-muted hover:text-brand" href={`${home}#contact`}>{t.nav.contact}</a>
+          <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#home`}>{t.nav.home}</a>
+          <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#projects`}>{t.nav.projects}</a>
+          <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#education`}>{t.educationTitle}</a>
+          <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#contact`}>{t.nav.contact}</a>
         </nav>
-        <div class="flex items-center gap-2">
-          <a
-            href={altPath}
-            hreflang={other}
-            lang={other}
-            aria-label={t.switchLangLabel}
-            title={t.switchLangLabel}
-            class="rounded-lg border border-line bg-white px-3 py-1.5 font-mono text-xs font-semibold hover:border-brand hover:text-brand"
-          >{t.switchLang}</a>
-          <a href={`${home}#contact`} class="btn-primary hidden px-4 py-1.5 text-sm sm:inline-flex">{t.ctaContact}</a>
+        <div class="flex items-center gap-1.5">
+          <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+          <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" /></a>
+          <div class="ml-1 flex rounded-full border border-line bg-paper p-0.5 font-mono text-xs font-semibold" role="group" aria-label="Language">
+            {lang === "es"
+              ? <span class="rounded-full bg-brand px-2.5 py-1 text-white" aria-current="true">ES</span>
+              : <a href={altPath} hreflang="es" lang="es" class="rounded-full px-2.5 py-1 text-muted hover:text-brand" title="Ver en español">ES</a>}
+            {lang === "en"
+              ? <span class="rounded-full bg-brand px-2.5 py-1 text-white" aria-current="true">EN</span>
+              : <a href={altPath} hreflang="en" lang="en" class="rounded-full px-2.5 py-1 text-muted hover:text-brand" title="View in English">EN</a>}
+          </div>
         </div>
       </div>
       <nav aria-label="Mobile" class="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
-        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#experience`}>{t.nav.experience}</a>
         <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#projects`}>{t.nav.projects}</a>
-        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#skills`}>{t.nav.skills}</a>
+        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#education`}>{t.educationTitle}</a>
         <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#contact`}>{t.nav.contact}</a>
       </nav>
     </header>

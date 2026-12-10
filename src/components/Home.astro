@@ -1,101 +1,154 @@
 ---
 import MigrationCard from "./MigrationCard.astro";
 import ContactForm from "./ContactForm.astro";
+import SectionHeader from "./SectionHeader.astro";
+import CvButton from "./CvButton.astro";
+import Icon from "./Icon.astro";
 import { site, ui, paths, experience, cases, skills, education, languages, type Lang } from "../data/content";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const heroChips = ["Node.js", "TypeScript", "NestJS", "React", "PostgreSQL", "Oracle · PL/SQL", "Microservices", "Jest"];
+const es = lang === "es";
+
+const heroChips = [
+  "Node.js", "TypeScript", "NestJS", "Express", "React", "Remix", "PostgreSQL", "MySQL",
+  "Oracle · PL/SQL", "Microservices", "REST APIs", "Jest", "Cypress", "Docker", "Jenkins", "Tailwind CSS",
+];
+
+// Horizontal timeline: jobs and studies, oldest first.
+type Kind = "job" | "study";
+const timeline: { date: string; title: string; sub: string; kind: Kind; href?: string }[] = [
+  { date: "2016", title: "UNET", sub: es ? "Empieza Ingeniería Informática" : "Starts Informatics Engineering", kind: "study" },
+  { date: es ? "Jun 2021" : "Jun 2021", title: "freeCodeCamp", sub: "Back End & APIs", kind: "study" },
+  ...[...experience].reverse().map((j) => ({
+    date: j.period,
+    title: j.company,
+    sub: j.role[lang],
+    kind: "job" as Kind,
+    href: j.caseSlug ? paths.project(lang, j.caseSlug) : undefined,
+  })),
+  { date: es ? "Dic 2023" : "Dec 2023", title: "UNET", sub: es ? "Ingeniera Informática" : "Informatics Engineer", kind: "study" },
+  { date: es ? "Feb 2025" : "Feb 2025", title: "Vitae Consultores", sub: es ? "Comunicación técnica" : "Tech communication", kind: "study" },
+];
+// Keep chronological order by first year in the date.
+const yearOf = (d: string) => Number((d.match(/\d{4}/) ?? ["0"])[0]) + (d.includes("Dic") || d.includes("Dec") ? 0.9 : d.includes("Jun") ? 0.4 : d.includes("Feb") ? 0.1 : 0.5);
+timeline.sort((a, b) => yearOf(a.date) - yearOf(b.date));
+
+// Decorative code headers for case cards (illustrative, not real client code).
+const snippets: Record<string, { from: string; to: string }> = {
+  "legacy-to-nestjs": { from: "PROCEDURE p_calc_absences(...)", to: "@Injectable() class AbsencesService" },
+  "label-generator": { from: "POST /labels/batch", to: "{ format: 'A6', qr: true, qty: 500 }" },
+  "oracle-rest-apis": { from: "PACKAGE pkg_clients", to: "router.get('/clients/:id', ...)" },
+  "sports-platform": { from: "@PostMapping(\"/events\")", to: "eventService.register(user, event)" },
+};
+
+const toneClass = {
+  brand: "bg-brand-soft text-brand-dark",
+  amber: "bg-amber-50 text-amber-700",
+  violet: "bg-violet-50 text-violet-700",
+  rose: "bg-rose-50 text-rose-700",
+} as const;
 ---
 
 <!-- Hero -->
-<section id="home" class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-[1.15fr_1fr] lg:pt-20">
-  <div class="reveal">
-    <div class="mb-5 flex flex-wrap items-center gap-3">
-      <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700">
-        <span class="size-2 animate-pulse rounded-full bg-emerald-500"></span>{t.available}
-      </span>
-      <span class="text-sm text-muted">{t.location}</span>
-    </div>
-    <p class="eyebrow mb-3">{t.role}</p>
-    <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-deep sm:text-5xl">{t.headline}</h1>
-    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t.intro}</p>
-    <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
-      {heroChips.map((c) => <li class="chip font-mono text-xs">{c}</li>)}
-    </ul>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#projects" class="btn-primary">{t.ctaProjects} ↓</a>
-      <a href="#contact" class="btn-ghost">{t.ctaContact}</a>
-    </div>
-  </div>
-  <div class="reveal flex flex-col gap-5">
-    <div class="flex items-center gap-4">
+<section id="home" class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-10 lg:grid-cols-[320px_1fr] lg:gap-16 lg:pt-16">
+  <!-- Profile card -->
+  <div class="reveal mx-auto w-full max-w-[300px]">
+    <div class="profile-card card relative rounded-3xl p-3 shadow-xl shadow-brand/10 transition duration-500">
+      <div class="flex items-center justify-between px-2 pb-2.5 pt-1">
+        <span class="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-muted">
+          <span class="grid size-5 place-items-center rounded-md bg-brand font-display text-[9px] font-extrabold text-white">TA</span>
+          tizianaamica.com
+        </span>
+        <span class="flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+          <span class="size-1.5 animate-pulse rounded-full bg-emerald-500"></span>{t.available}
+        </span>
+      </div>
       <img
         src={site.photo}
         alt={`${site.name} - ${t.role}`}
-        width="96"
-        height="96"
-        class="size-24 rounded-2xl object-cover shadow-md ring-4 ring-white"
+        width="300"
+        height="300"
+        class="aspect-square w-full rounded-2xl bg-paper object-cover"
         loading="eager"
         fetchpriority="high"
       />
-      <div>
-        <p class="text-xl font-bold">{site.name}</p>
-        <div class="mt-1 flex gap-3 text-sm">
-          <a class="text-brand hover:underline" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="text-brand hover:underline" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="text-brand hover:underline" href={`mailto:${site.email}`}>Email</a>
-        </div>
+      <div class="px-2 pb-1 pt-3">
+        <p class="font-display text-lg font-bold">{site.name}</p>
+        <p class="text-sm font-medium text-brand">{t.cardHint} · Node.js</p>
+        <p class="mt-1 flex items-center gap-1 text-xs text-muted"><Icon name="pin" class="size-3.5" /> {t.location}</p>
       </div>
     </div>
-    <MigrationCard lang={lang} />
+  </div>
+
+  <div class="reveal">
+    <span class="inline-block rounded-md bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-dark">{t.role}</span>
+    <h1 class="mt-4 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">{t.greeting}</h1>
+    <p class="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">
+      <strong class="font-semibold text-ink">{t.headline}</strong>
+      {" "}{t.intro}
+    </p>
+    <ul class="mt-6 flex max-w-2xl flex-wrap gap-1.5" aria-label="Stack">
+      {heroChips.map((c) => <li class="rounded-md border border-line bg-white px-2.5 py-1 text-xs font-medium text-muted">{c}</li>)}
+    </ul>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href="#projects" class="btn-primary shadow-lg shadow-brand/25">{t.ctaProjects} <Icon name="arrow-down" /></a>
+      <a href="#contact" class="btn-ghost">{t.ctaContact} <Icon name="send" /></a>
+      <CvButton lang={lang} />
+    </div>
   </div>
 </section>
 
-<!-- Experience -->
-<section id="experience" class="border-y border-line bg-white/60">
-  <div class="mx-auto max-w-6xl px-5 py-16">
-    <p class="eyebrow">{t.experienceEyebrow}</p>
-    <h2 class="section-title mb-10">{t.experienceTitle}</h2>
-    <ol class="relative space-y-8 border-l-2 border-line pl-8">
-      {
-        experience.map((job) => (
-          <li class="reveal relative">
-            <span class="absolute -left-[41px] top-1.5 size-4 rounded-full border-4 border-paper bg-brand" />
-            <p class="font-mono text-xs font-semibold text-brand">{job.period}</p>
-            <h3 class="mt-1 text-lg font-bold">
-              {job.role[lang]} <span class="font-medium text-muted">· {job.company}</span>
-            </h3>
-            <p class="mt-2 max-w-3xl text-muted">{job.summary[lang]}</p>
-            <div class="mt-3 flex flex-wrap items-center gap-2">
-              {job.stack.map((s) => <span class="chip px-2.5 py-0.5 font-mono text-xs">{s}</span>)}
-              {job.caseSlug && (
-                <a class="ml-1 text-sm font-semibold text-brand hover:underline" href={paths.project(lang, job.caseSlug)}>
-                  {t.readCase} →
-                </a>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+<!-- Timeline -->
+<section id="experience" class="mx-auto max-w-6xl px-5 pb-6">
+  <div class="mb-5 flex items-center justify-between">
+    <h2 class="flex items-center gap-3 font-display text-xl font-bold">
+      <span class="h-0.5 w-6 rounded-full bg-brand"></span>{t.timelineTitle}
+    </h2>
+    <span class="font-mono text-xs text-muted">2016 → 2026</span>
   </div>
+  <ol class="timeline flex snap-x gap-4 overflow-x-auto pb-5">
+    {
+      timeline.map((item) => {
+        const inner = (
+          <>
+            <div class="flex items-center justify-between gap-2">
+              <span class={`font-mono text-xs font-semibold ${item.kind === "job" ? "text-brand" : "text-amber-600"}`}>{item.date}</span>
+              <span class={`grid size-6 place-items-center rounded-md ${item.kind === "job" ? "bg-brand-soft text-brand" : "bg-amber-50 text-amber-600"}`}>
+                <Icon name={item.kind === "job" ? "file" : "award"} class="size-3.5" />
+              </span>
+            </div>
+            <p class="mt-2 font-display font-bold">{item.title}</p>
+            <p class="text-sm text-muted">{item.sub}</p>
+          </>
+        );
+        return (
+          <li class="w-56 shrink-0 snap-start">
+            {item.href ? (
+              <a href={item.href} class={`card block border-t-4 p-4 transition hover:-translate-y-0.5 hover:shadow-md ${item.kind === "job" ? "border-t-brand" : "border-t-amber-400"}`}>{inner}</a>
+            ) : (
+              <div class={`card border-t-4 p-4 ${item.kind === "job" ? "border-t-brand" : "border-t-amber-400"}`}>{inner}</div>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
 </section>
 
 <!-- Case studies -->
-<section id="projects" class="mx-auto max-w-6xl px-5 py-16">
-  <p class="eyebrow">{t.projectsEyebrow}</p>
-  <h2 class="section-title">{t.projectsTitle}</h2>
-  <p class="mt-3 max-w-2xl text-muted">{t.projectsIntro}</p>
+<section id="projects" class="mx-auto max-w-6xl px-5 py-14">
+  <SectionHeader title={t.projectsTitle} count={`${cases.length} ${t.count.cases}`} />
+  <p class="-mt-4 mb-6 max-w-2xl text-muted">{t.projectsIntro}</p>
 
-  <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label={t.projectsTitle} data-filters>
+  <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label={t.projectsTitle} data-filters>
     {
       (["all", "backend", "fullstack"] as const).map((f, i) => (
         <button
           type="button"
           data-filter={f}
           aria-pressed={i === 0 ? "true" : "false"}
-          class="rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium text-muted transition hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white"
+          class="rounded-full border border-line bg-white px-4 py-1.5 text-sm font-semibold text-muted transition hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white"
         >
           {t.filters[f]}
         </button>
@@ -103,96 +156,137 @@ const heroChips = ["Node.js", "TypeScript", "NestJS", "React", "PostgreSQL", "Or
     }
   </div>
 
-  <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+  <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {
-      cases.map((c) => (
-        <li data-category={c.category} class="reveal">
+      cases.map((c, i) => (
+        <li data-category={c.category} class={`reveal ${i === 0 ? "lg:col-span-2" : ""}`}>
           <a
             href={paths.project(lang, c.slug)}
-            class="card group flex h-full flex-col p-6 transition hover:-translate-y-1 hover:border-brand hover:shadow-lg"
+            class="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1 hover:border-brand hover:shadow-lg"
           >
-            <div class="flex items-center justify-between gap-3">
-              <span class="font-mono text-xs font-semibold uppercase text-brand">{t.filters[c.category]}</span>
-              <span class="font-mono text-xs text-muted">{c.period}</span>
+            <div class={`relative overflow-hidden bg-deep p-5 font-mono text-[12px] leading-relaxed ${i === 0 ? "h-48" : "h-40"}`}>
+              <div class="mb-3 flex gap-1.5">
+                <span class="size-2.5 rounded-full bg-rose-400/80"></span>
+                <span class="size-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="size-2.5 rounded-full bg-emerald-400/80"></span>
+              </div>
+              <p class="text-amber-300/90"><span class="text-white/40">- </span>{snippets[c.slug]?.from}</p>
+              <p class="mt-1 text-teal-300"><span class="text-white/40">+ </span>{snippets[c.slug]?.to}</p>
+              <p class="mt-3 text-white/40">// {c.company} · {c.period}</p>
+              <span class="absolute right-4 top-4 rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase text-white/80">{t.filters[c.category]}</span>
+              <div class="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-brand/30 blur-2xl transition group-hover:bg-brand/50"></div>
             </div>
-            <h3 class="mt-3 text-xl font-bold group-hover:text-brand" transition:name={`case-title-${c.slug}`}>
-              {c.title[lang]}
-            </h3>
-            <p class="mt-1 text-sm text-muted">{c.company}</p>
-            <p class="mt-3 flex-1 text-muted">{c.tagline[lang]}</p>
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              {c.stack.slice(0, 5).map((s) => <span class="rounded-md bg-brand-soft px-2 py-0.5 font-mono text-xs text-brand-dark">{s}</span>)}
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold group-hover:text-brand" transition:name={`case-title-${c.slug}`}>{c.title[lang]}</h3>
+              <p class="mt-2 line-clamp-2 flex-1 text-sm text-muted">{c.tagline[lang]}</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {c.stack.slice(0, 4).map((s) => <span class="rounded-md border border-line bg-paper px-2 py-0.5 text-xs font-medium text-muted">{s}</span>)}
+              </div>
             </div>
-            <span class="mt-5 text-sm font-semibold text-brand">{t.readCase} →</span>
           </a>
         </li>
       ))
     }
   </ul>
-</section>
 
-<!-- Skills + education -->
-<section id="skills" class="border-y border-line bg-white/60">
-  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-[1.6fr_1fr]">
-    <div>
-      <p class="eyebrow">{t.skillsEyebrow}</p>
-      <h2 class="section-title mb-8">{t.skillsTitle}</h2>
-      <div class="grid gap-4 sm:grid-cols-2">
-        {
-          skills.map((g) => (
-            <div class="card reveal p-5">
-              <h3 class="mb-3 font-semibold">{g.group[lang]}</h3>
-              <ul class="flex flex-wrap gap-1.5">
-                {g.items.map((s) => <li class="chip px-2.5 py-0.5 font-mono text-xs">{s}</li>)}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-    <div id="education">
-      <p class="eyebrow">UNET · Platzi · freeCodeCamp</p>
-      <h2 class="section-title mb-8">{t.educationTitle}</h2>
-      <ul class="space-y-4">
-        {
-          education.map((e) => (
-            <li class="card reveal p-5">
-              <p class="font-mono text-xs text-brand">{e.period}</p>
-              <p class="mt-1 font-semibold">{e.title[lang]}</p>
-              <p class="text-sm text-muted">{e.school}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="mt-6 flex flex-wrap gap-2">
-        {languages.map((l) => <li class="chip text-xs">{l[lang]}</li>)}
-      </ul>
-    </div>
+  <div class="mt-10">
+    <MigrationCard lang={lang} />
   </div>
 </section>
 
-<!-- Contact -->
-<section id="contact" class="mx-auto max-w-6xl px-5 py-16">
-  <div class="card grid gap-10 overflow-hidden p-8 lg:grid-cols-2 lg:p-12">
-    <div>
-      <p class="eyebrow">{t.contactEyebrow}</p>
-      <h2 class="section-title">{t.contactTitle}</h2>
-      <p class="mt-3 text-muted">{t.contactIntro}</p>
-      <ul class="mt-6 space-y-2 text-sm">
-        <li><a class="font-medium text-brand hover:underline" href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a class="font-medium text-brand hover:underline" href={site.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/tizianaamica</a></li>
-        <li><a class="font-medium text-brand hover:underline" href={site.github} target="_blank" rel="noopener noreferrer">github.com/tizianaamica</a></li>
-        <li class="text-muted">{t.location}</li>
-      </ul>
-      <p class="mt-8 text-sm font-semibold">{t.downloadCv}</p>
-      <div class="mt-3 flex flex-wrap gap-3">
-        <a class="btn-ghost text-sm" href={site.cv.es} target="_blank" rel="noopener noreferrer">⬇ {t.cvEs}</a>
-        <a class="btn-ghost text-sm" href={site.cv.en} target="_blank" rel="noopener noreferrer">⬇ {t.cvEn}</a>
+<!-- Education & certificates -->
+<section id="education" class="mx-auto max-w-6xl px-5 py-14">
+  <SectionHeader title={t.educationTitle} count={`${education.length} ${t.count.certs}`} />
+  <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      education.map((e) => (
+        <li class="card reveal flex gap-4 p-5">
+          <span class={`grid size-10 shrink-0 place-items-center rounded-xl ${toneClass[e.tone]}`}><Icon name="award" class="size-5" /></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class={`truncate rounded-md px-2 py-0.5 text-[11px] font-semibold ${toneClass[e.tone]}`}>{e.issuer}</span>
+              <span class="shrink-0 text-xs text-muted">{e.date[lang]}</span>
+            </div>
+            <h3 class="mt-2 font-display font-bold">{e.title[lang]}</h3>
+            <p class="mt-1 text-sm text-muted">{e.description[lang]}</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {e.tags.map((tag) => <span class="rounded-md border border-line bg-paper px-2 py-0.5 text-xs text-muted">{tag}</span>)}
+            </div>
+          </div>
+        </li>
+      ))
+    }
+    <li class="card reveal p-5 sm:col-span-2 lg:col-span-2">
+      <h3 class="font-display font-bold">{t.skillsTitle}</h3>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        {
+          skills.map((g) => (
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-muted">{g.group[lang]}</p>
+              <p class="mt-1 text-sm">{g.items.join(" · ")}</p>
+            </div>
+          ))
+        }
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">{es ? "Idiomas" : "Languages"}</p>
+          <p class="mt-1 text-sm">{languages.map((l) => l[lang]).join(" · ")}</p>
+        </div>
       </div>
+    </li>
+  </ul>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="mx-auto max-w-6xl px-5 py-14">
+  <SectionHeader title={`${t.contactTitle} / ${t.ctaContact}`} count={`3 ${t.count.channels}`} />
+  <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <p class="max-w-xl text-muted">{t.contactIntro}</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <CvButton lang={lang} solid />
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+        <span class="size-1.5 rounded-full bg-emerald-500"></span>{t.available}
+      </span>
+    </div>
+  </div>
+
+  <div class="card grid overflow-hidden sm:grid-cols-3">
+    {
+      [
+        { icon: "linkedin" as const, name: "LinkedIn", handle: "in/tizianaamica", href: site.linkedin, action: t.channels.connect, tone: "bg-sky-50 text-sky-700" },
+        { icon: "github" as const, name: "GitHub", handle: "@tizianaamica", href: site.github, action: t.channels.code, tone: "bg-slate-100 text-slate-700" },
+        { icon: "mail" as const, name: "Email", handle: site.email, href: `mailto:${site.email}`, action: t.channels.write, tone: "bg-brand-soft text-brand" },
+      ].map((ch) => (
+        <a
+          href={ch.href}
+          target={ch.href.startsWith("http") ? "_blank" : undefined}
+          rel={ch.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          class="group border-line p-5 transition hover:bg-paper sm:border-r sm:last:border-r-0 [&:not(:last-child)]:border-b sm:[&:not(:last-child)]:border-b-0"
+        >
+          <span class={`grid size-10 place-items-center rounded-xl ${ch.tone}`}><Icon name={ch.icon} class="size-5" /></span>
+          <p class="mt-3 font-display font-bold">{ch.name}</p>
+          <p class="truncate text-sm text-muted">{ch.handle}</p>
+          <p class="mt-4 flex items-center justify-between text-sm font-semibold text-brand">
+            {ch.action} <Icon name="arrow-up-right" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </p>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="card mt-6 grid gap-8 p-6 lg:grid-cols-[1fr_1.4fr] lg:p-8">
+    <div>
+      <h3 class="font-display text-xl font-bold">{t.contactEyebrow}</h3>
+      <p class="mt-2 text-sm text-muted">{t.location}</p>
     </div>
     <ContactForm lang={lang} />
   </div>
 </section>
+
+<style>
+  .profile-card:hover { transform: rotate(-1.5deg) translateY(-4px); }
+  @media (prefers-reduced-motion: reduce) { .profile-card:hover { transform: none; } }
+  .timeline { scrollbar-width: thin; scrollbar-color: var(--color-brand) transparent; }
+</style>
 
 <script>
   document.addEventListener("astro:page-load", () => {

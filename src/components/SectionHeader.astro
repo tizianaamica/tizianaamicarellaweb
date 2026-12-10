@@ -1,0 +1,12 @@
+---
+interface Props { title: string; count?: string; id?: string }
+const { title, count } = Astro.props;
+---
+
+<div class="mb-8 flex items-end justify-between gap-4">
+  <div>
+    <span class="mb-3 block h-1 w-10 rounded-full bg-brand"></span>
+    <h2 class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{title}</h2>
+  </div>
+  {count && <span class="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted">{count}</span>}
+</div>

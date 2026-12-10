@@ -2,10 +2,11 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-ink: #1f2b2d;
   --color-muted: #52676b;
-  --color-paper: #f4f9fa;
+  --color-paper: #eef3f5;
   --color-card: #ffffff;
   --color-line: #d9e8ea;
   --color-brand: #0f7c8a;

@@ -56,7 +56,13 @@ export const ui = {
     readCase: "Read the case",
     skillsTitle: "Skills",
     skillsEyebrow: "Toolbox",
-    educationTitle: "Education",
+    educationTitle: "Education & certificates",
+    greeting: "Hi, I'm Tiziana!",
+    timelineTitle: "Timeline",
+    count: { cases: "case studies", certs: "certificates", channels: "channels" },
+    channels: { connect: "Connect", code: "View code", write: "Write" },
+    cardHint: "Backend · Full-stack",
+    menu: "Menu",
     contactTitle: "Contact",
     contactEyebrow: "Let's work together",
     contactIntro:
@@ -119,7 +125,13 @@ export const ui = {
     readCase: "Leer el caso",
     skillsTitle: "Habilidades",
     skillsEyebrow: "Herramientas",
-    educationTitle: "Formación",
+    educationTitle: "Formación y certificados",
+    greeting: "¡Hola, soy Tiziana!",
+    timelineTitle: "Línea de tiempo",
+    count: { cases: "casos", certs: "certificados", channels: "canales" },
+    channels: { connect: "Conectar", code: "Ver código", write: "Escribir" },
+    cardHint: "Backend · Full-stack",
+    menu: "Menú",
     contactTitle: "Contacto",
     contactEyebrow: "Trabajemos juntos",
     contactIntro:
@@ -358,10 +370,60 @@ export const skills: { group: L<string>; items: string[] }[] = [
   { group: { en: "Testing & quality", es: "Testing y calidad" }, items: ["Jest", "Cypress", "JUnit", "Mockito", "Snyk", "TDD", "Clean Architecture"] },
 ];
 
-export const education: { period: string; title: L<string>; school: string }[] = [
-  { period: "2016 – 2023", title: { en: "Informatics Engineer", es: "Ingeniería Informática" }, school: "Universidad Nacional Experimental del Táchira (UNET)" },
-  { period: "2021 – 2023", title: { en: "Web Development Program", es: "Programa de Desarrollo Web" }, school: "Platzi" },
-  { period: "2021", title: { en: "Back End Development and APIs", es: "Back End Development and APIs" }, school: "freeCodeCamp" },
+export interface Cert {
+  issuer: string;
+  date: L<string>;
+  title: L<string>;
+  description: L<string>;
+  tags: string[];
+  tone: "brand" | "amber" | "violet" | "rose";
+}
+
+export const education: Cert[] = [
+  {
+    issuer: "UNET",
+    date: { en: "2016 – 2023", es: "2016 – 2023" },
+    title: { en: "Informatics Engineer", es: "Ingeniería Informática" },
+    description: {
+      en: "Universidad Nacional Experimental del Táchira. Strong base in algorithms, databases and software design.",
+      es: "Universidad Nacional Experimental del Táchira. Base sólida en algoritmos, bases de datos y diseño de software.",
+    },
+    tags: ["Software Engineering", "Databases"],
+    tone: "brand",
+  },
+  {
+    issuer: "Platzi",
+    date: { en: "2021 – 2023", es: "2021 – 2023" },
+    title: { en: "Web Development Program", es: "Programa de Desarrollo Web" },
+    description: {
+      en: "Frontend and backend path: JavaScript, Node.js, APIs and modern tooling.",
+      es: "Ruta de frontend y backend: JavaScript, Node.js, APIs y herramientas modernas.",
+    },
+    tags: ["JavaScript", "Node.js", "Web"],
+    tone: "amber",
+  },
+  {
+    issuer: "freeCodeCamp",
+    date: { en: "Jun 2021", es: "Jun 2021" },
+    title: { en: "Back End Development and APIs", es: "Back End Development and APIs" },
+    description: {
+      en: "Certification on Node.js, Express, data modelling and REST APIs.",
+      es: "Certificación de Node.js, Express, modelado de datos y APIs REST.",
+    },
+    tags: ["Node.js", "Express", "REST APIs"],
+    tone: "violet",
+  },
+  {
+    issuer: "Vitae Consultores",
+    date: { en: "Feb 2025", es: "Feb 2025" },
+    title: { en: "Communication Skills for Tech Teams", es: "Comunicación para equipos técnicos" },
+    description: {
+      en: "Clear communication, feedback and teamwork in software teams.",
+      es: "Comunicación clara, feedback y trabajo en equipo en equipos de software.",
+    },
+    tags: ["Soft skills", "Teamwork"],
+    tone: "rose",
+  },
 ];
 
 export const languages: L<string>[] = [
