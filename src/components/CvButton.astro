@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+import { site, ui, type Lang } from "../data/content";
+interface Props { lang: Lang; solid?: boolean }
+const { lang, solid = false } = Astro.props;
+const t = ui[lang];
+const base = solid
+  ? "bg-brand text-white border-brand"
+  : "bg-white text-ink border-line";
+const seg = solid ? "border-white/30 hover:bg-brand-dark" : "border-line hover:bg-brand-soft hover:text-brand";
+---
+
+<div class={`inline-flex items-stretch overflow-hidden rounded-xl border text-sm font-semibold ${base}`} role="group" aria-label={t.downloadCv}>
+  <span class="inline-flex items-center gap-2 px-4 py-2.5"><Icon name="file" /> {t.downloadCv}</span>
+  <a class={`grid place-items-center border-l px-3 font-mono text-xs ${seg}`} href={site.cv.es} target="_blank" rel="noopener noreferrer" title={t.cvEs} aria-label={t.cvEs}>ES</a>
+  <a class={`grid place-items-center border-l px-3 font-mono text-xs ${seg}`} href={site.cv.en} target="_blank" rel="noopener noreferrer" title={t.cvEn} aria-label={t.cvEn}>EN</a>
+</div>

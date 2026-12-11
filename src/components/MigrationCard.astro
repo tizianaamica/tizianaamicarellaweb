@@ -1,0 +1,52 @@
+---
+import { ui, type Lang } from "../data/content";
+const { lang } = Astro.props as { lang: Lang };
+const m = ui[lang].migration;
+---
+
+<button
+  type="button"
+  class="migration group card relative w-full overflow-hidden p-6 text-left"
+  aria-pressed="false"
+  aria-label={m.hint}
+>
+  <p class="eyebrow mb-4">{m.title}</p>
+  <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-3">
+    <div class="legacy rounded-xl border border-dashed border-legacy/50 bg-amber-50 p-4 transition duration-500">
+      <p class="mb-2 font-mono text-xs font-semibold uppercase text-legacy">{m.before}</p>
+      <ul class="space-y-1.5 text-sm">
+        {m.legacy.map((x) => <li class="font-mono text-[13px]">{x}</li>)}
+      </ul>
+    </div>
+    <div class="grid place-items-center">
+      <span class="arrow grid size-10 place-items-center rounded-full bg-deep text-white transition duration-500">→</span>
+    </div>
+    <div class="modern rounded-xl border border-brand/40 bg-brand-soft p-4 opacity-40 transition duration-500">
+      <p class="mb-2 font-mono text-xs font-semibold uppercase text-brand">{m.after}</p>
+      <ul class="space-y-1.5 text-sm">
+        {m.modern.map((x) => <li class="font-mono text-[13px]">{x}</li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="mt-4 text-xs text-muted">{m.hint}</p>
+</button>
+
+<style>
+  .migration:hover .modern,
+  .migration[aria-pressed="true"] .modern { opacity: 1; transform: translateY(-2px); }
+  .migration:hover .legacy,
+  .migration[aria-pressed="true"] .legacy { opacity: 0.55; filter: grayscale(0.6); }
+  .migration:hover .arrow,
+  .migration[aria-pressed="true"] .arrow { background: var(--color-brand); transform: rotate(360deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .arrow, .legacy, .modern { transition: none; }
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLButtonElement>(".migration").forEach((btn) => {
+      btn.onclick = () => btn.setAttribute("aria-pressed", String(btn.getAttribute("aria-pressed") !== "true"));
+    });
+  });
+</script>

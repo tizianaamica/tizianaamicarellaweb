@@ -1,0 +1,152 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { site, ui, paths, type Lang } from "../data/content";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Same page in the other language. */
+  altPath: string;
+}
+
+const { lang, title, description, altPath } = Astro.props;
+const t = ui[lang];
+const pageTitle = title ?? t.metaTitle;
+const pageDesc = description ?? t.metaDescription;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const altUrl = new URL(altPath, site.url).href;
+const enUrl = lang === "en" ? canonical : altUrl;
+const esUrl = lang === "es" ? canonical : altUrl;
+const home = paths.home[lang];
+const ogImage = new URL(site.photo, site.url).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Backend & Full-Stack Developer (Node.js)",
+  url: site.url,
+  image: ogImage,
+  email: `mailto:${site.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "A Coruña", addressCountry: "ES" },
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: ["Node.js", "TypeScript", "NestJS", "React", "Microservices", "PostgreSQL", "Oracle PL/SQL", "Legacy Modernization"],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#eef3f5" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === "en" ? "en_GB" : "es_ES"} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
+      {t.skip}
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2.5">
+        <a href={home} class="flex items-center gap-2.5">
+          <span class="grid size-9 place-items-center rounded-xl bg-brand font-display text-sm font-extrabold text-white">TA</span>
+          <span class="leading-tight">
+            <span class="block font-display text-sm font-bold">Tiziana Amicarella</span>
+            <span class="block text-xs text-muted">Backend &amp; Full-Stack Dev</span>
+          </span>
+        </a>
+        <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+          <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#home`}>{t.nav.home}</a>
+          <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#projects`}>{t.nav.projects}</a>
+          <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#education`}>{t.educationTitle}</a>
+          <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#contact`}>{t.nav.contact}</a>
+        </nav>
+        <div class="flex items-center gap-1.5">
+          <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+          <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" /></a>
+          <div class="ml-1 flex rounded-full border border-line bg-paper p-0.5 font-mono text-xs font-semibold" role="group" aria-label="Language">
+            {lang === "es"
+              ? <span class="rounded-full bg-brand px-2.5 py-1 text-white" aria-current="true">ES</span>
+              : <a href={altPath} hreflang="es" lang="es" class="rounded-full px-2.5 py-1 text-muted hover:text-brand" title="Ver en español">ES</a>}
+            {lang === "en"
+              ? <span class="rounded-full bg-brand px-2.5 py-1 text-white" aria-current="true">EN</span>
+              : <a href={altPath} hreflang="en" lang="en" class="rounded-full px-2.5 py-1 text-muted hover:text-brand" title="View in English">EN</a>}
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Mobile" class="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
+        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#projects`}>{t.nav.projects}</a>
+        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#education`}>{t.educationTitle}</a>
+        <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#contact`}>{t.nav.contact}</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} {site.name}. {t.footer}</p>
+        <div class="flex gap-4">
+          <a class="hover:text-brand" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="hover:text-brand" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="hover:text-brand" href="/privacy.html">{lang === "en" ? "Privacy" : "Privacidad"}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function initReveal() {
+        const els = document.querySelectorAll<HTMLElement>(".reveal:not(.is-visible)");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.12 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+      document.addEventListener("astro:page-load", initReveal);
+    </script>
+  </body>
+</html>
