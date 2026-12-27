@@ -3,13 +3,17 @@ import Icon from "./Icon.astro";
 import { site, ui, type Lang } from "../data/content";
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-// The main button downloads the CV in the page's language; the link offers the other one.
-const other = lang === "es" ? { href: site.cv.en, text: t.cvEn } : { href: site.cv.es, text: t.cvEs };
+// The main part downloads the CV in the page's language; ES and EN choose one.
+const seg = "grid min-w-13 place-items-center border-l border-white/35 px-3 text-base transition hover:bg-brand-dark";
 ---
 
-<div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-  <a class="btn-primary min-h-13 px-6 text-lg shadow-lg shadow-brand/25" href={site.cv[lang]} download>
-    <Icon name="file" class="size-6" /> {t.downloadCv}
-  </a>
-  <a class="inline-flex min-h-11 items-center text-base font-semibold text-brand underline underline-offset-4 hover:text-brand-dark" href={other.href} download>{other.text}</a>
+<div class="inline-flex min-h-13 items-stretch overflow-hidden rounded-xl bg-brand font-semibold text-white shadow-lg shadow-brand/25" role="group" aria-label={t.downloadCv}>
+  <a class="cv inline-flex items-center gap-2 px-5 text-lg transition hover:bg-brand-dark" href={site.cv[lang]} download><Icon name="file" class="size-6" /> {t.downloadCv}</a>
+  <a class={`cv ${seg}`} href={site.cv.es} download title={t.cvEs} aria-label={`ES, ${t.cvEs}`}>ES</a>
+  <a class={`cv ${seg}`} href={site.cv.en} download title={t.cvEn} aria-label={`EN, ${t.cvEn}`}>EN</a>
 </div>
+
+<style>
+  /* The group clips its corners, so the focus ring goes inside. */
+  .cv:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+</style>

@@ -59,6 +59,8 @@ export const ui = {
     universityDegree: "University degree",
     greeting: "Hi, I'm Tiziana!",
     contactTitle: "Contact",
+    contactEyebrow: "Let's work together",
+    channels: { connect: "Connect", code: "View code", write: "Write" },
     contactIntro:
       "I am looking for a backend or full-stack role with Node.js and TypeScript. Write to me and I will answer soon.",
     downloadCv: "Download CV",
@@ -128,6 +130,8 @@ export const ui = {
     universityDegree: "Carrera universitaria",
     greeting: "¡Hola, soy Tiziana!",
     contactTitle: "Contacto",
+    contactEyebrow: "Trabajemos juntos",
+    channels: { connect: "Conectar", code: "Ver código", write: "Escribir" },
     contactIntro:
       "Busco un puesto backend o full-stack con Node.js y TypeScript. Escríbeme y te respondo pronto.",
     downloadCv: "Descargar CV",

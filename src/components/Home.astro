@@ -26,9 +26,9 @@ const toneClass = {
 const tagClass = "rounded-lg border border-line px-2.5 py-0.5 text-sm";
 
 const channels = [
-  { icon: "mail" as const, name: site.email, href: `mailto:${site.email}` },
-  { icon: "linkedin" as const, name: "LinkedIn", href: site.linkedin },
-  { icon: "github" as const, name: "GitHub", href: site.github },
+  { icon: "linkedin" as const, name: "LinkedIn", handle: "in/tizianaamica", href: site.linkedin, action: t.channels.connect, tone: "bg-sky-50 text-sky-700" },
+  { icon: "github" as const, name: "GitHub", handle: "@tizianaamica", href: site.github, action: t.channels.code, tone: "bg-slate-100 text-slate-700" },
+  { icon: "mail" as const, name: "Email", handle: site.email, href: `mailto:${site.email}`, action: t.channels.write, tone: "bg-brand-soft text-brand" },
 ];
 ---
 
@@ -41,7 +41,7 @@ const channels = [
       <p class="mt-3 text-lg font-semibold text-brand">{t.role}</p>
       <p class="mt-6 font-display text-2xl font-bold leading-snug text-balance">{t.headline}</p>
       <p class="mt-4 max-w-prose text-muted">{t.intro}</p>
-      <div class="mt-8 space-y-4">
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <CvButton lang={lang} />
         <a href="#projects" class="inline-flex min-h-11 items-center font-semibold hover:text-brand">{t.ctaProjects} →</a>
       </div>
@@ -143,27 +143,40 @@ const channels = [
   </ul>
 </Section>
 
-<Section id="contact" title={t.contactTitle} intro={t.contactIntro}>
-  <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+<Section id="contact" title={t.contactTitle} intro={t.contactIntro} wide band>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <CvButton lang={lang} />
+    <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-[15px] font-semibold text-emerald-700">
+      <span class="size-2 rounded-full bg-emerald-500"></span>{t.available}
+    </span>
+  </div>
+
+  <ul class="mt-8 grid overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-3">
+    {
+      channels.map((ch) => (
+        <li class="border-line not-first:border-t md:not-first:border-l md:not-first:border-t-0">
+          <a
+            href={ch.href}
+            target={ch.href.startsWith("http") ? "_blank" : undefined}
+            rel={ch.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            class="group flex h-full flex-col p-5 transition hover:bg-paper lg:p-6"
+          >
+            <span class={`grid size-11 place-items-center rounded-xl ${ch.tone}`}><Icon name={ch.icon} class="size-6" /></span>
+            <span class="mt-3 font-display text-lg font-bold">{ch.name}</span>
+            <span class="mb-4 text-[15px] text-muted wrap-anywhere">{ch.handle.split(/(?=@)/).map((part) => <><wbr />{part}</>)}</span>
+            <span class="mt-auto flex items-center justify-between font-semibold text-brand">
+              {ch.action} <Icon name="arrow-up-right" class="size-5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-6 grid gap-6 rounded-2xl border border-line bg-white p-5 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-10">
     <div>
-      <ul class="space-y-1">
-        {
-          channels.map((ch) => (
-            <li>
-              <a
-                href={ch.href}
-                target={ch.href.startsWith("http") ? "_blank" : undefined}
-                rel={ch.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                class="inline-flex min-h-11 max-w-full items-center gap-3 font-semibold hover:text-brand"
-              >
-                <Icon name={ch.icon} class="size-5 shrink-0 text-brand" />
-                <span class="min-w-0 text-base wrap-anywhere">{ch.name}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <div class="mt-6"><CvButton lang={lang} /></div>
+      <h3 class="font-display text-xl font-bold">{t.contactEyebrow}</h3>
+      <p class="mt-2 text-base text-muted">{t.location}</p>
     </div>
     <ContactForm lang={lang} />
   </div>
