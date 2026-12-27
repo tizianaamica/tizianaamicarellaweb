@@ -2,7 +2,7 @@
 import { ui, site, type Lang } from "../data/content";
 const { lang } = Astro.props as { lang: Lang };
 const f = ui[lang].form;
-const input = "w-full rounded-xl border border-line bg-paper px-4 py-2.5 outline-none focus:border-brand focus:bg-white";
+const input = "w-full rounded-lg border border-muted/60 bg-white px-3 py-2.5 focus:border-brand";
 ---
 
 <form
@@ -11,22 +11,22 @@ const input = "w-full rounded-xl border border-line bg-paper px-4 py-2.5 outline
   data-msgs={JSON.stringify({ sending: f.sending, sent: f.sent, error: f.error, wrong: f.wrongCaptcha, captcha: f.captcha })}
 >
   <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-  <label class="sr-only" for={`name-${lang}`}>{f.name}</label>
-  <input id={`name-${lang}`} class={input} type="text" name="name" placeholder={f.name} required autocomplete="name" />
-  <label class="sr-only" for={`email-${lang}`}>{f.email}</label>
-  <input id={`email-${lang}`} class={input} type="email" name="email" placeholder={f.email} required autocomplete="email" />
-  <label class="sr-only" for={`msg-${lang}`}>{f.message}</label>
-  <textarea id={`msg-${lang}`} class={input} name="message" rows="4" placeholder={f.message} required></textarea>
+  <label class="-mb-1 font-semibold" for={`name-${lang}`}>{f.name}</label>
+  <input id={`name-${lang}`} class={input} type="text" name="name" required autocomplete="name" />
+  <label class="-mb-1 font-semibold" for={`email-${lang}`}>{f.email}</label>
+  <input id={`email-${lang}`} class={input} type="email" name="email" required autocomplete="email" />
+  <label class="-mb-1 font-semibold" for={`msg-${lang}`}>{f.message}</label>
+  <textarea id={`msg-${lang}`} class={input} name="message" rows="4" required></textarea>
   <div class="flex items-center gap-3">
-    <label class="captcha-label text-sm text-muted" for={`captcha-${lang}`}>{f.captcha}</label>
-    <input id={`captcha-${lang}`} class={`${input} max-w-28`} type="number" name="captcha" placeholder={f.result} required />
+    <label class="captcha-label text-base text-muted" for={`captcha-${lang}`}>{f.captcha}</label>
+    <input id={`captcha-${lang}`} class={`${input} max-w-36 shrink-0`} type="number" name="captcha" placeholder={f.result} required />
   </div>
-  <label class="flex items-start gap-2 text-sm text-muted">
-    <input type="checkbox" required class="mt-1 accent-brand" />
+  <label class="flex items-start gap-2 text-base text-muted">
+    <input type="checkbox" required class="mt-1 size-5 shrink-0 accent-brand" />
     <span>{f.consent} <a class="text-brand underline" href={`/privacy.html?lang=${lang}`} target="_blank">{f.privacy}</a>.</span>
   </label>
   <button type="submit" class="btn-primary justify-center">{f.send}</button>
-  <p class="form-status min-h-5 text-sm" role="status" aria-live="polite"></p>
+  <p class="form-status min-h-5 text-base" role="status" aria-live="polite"></p>
 </form>
 
 <script>
@@ -51,7 +51,7 @@ const input = "w-full rounded-xl border border-line bg-paper px-4 py-2.5 outline
         if (String(data.get("_honey") ?? "") !== "") return;
         if (Number(data.get("captcha")) !== answer) {
           status.textContent = msgs.wrong;
-          status.className = "form-status min-h-5 text-sm text-red-600";
+          status.className = "form-status min-h-5 text-base text-red-600";
           newCaptcha();
           return;
         }
@@ -59,7 +59,7 @@ const input = "w-full rounded-xl border border-line bg-paper px-4 py-2.5 outline
         const email = String(data.get("email")).trim();
         const message = String(data.get("message")).trim();
         btn.disabled = true;
-        status.className = "form-status min-h-5 text-sm text-muted";
+        status.className = "form-status min-h-5 text-base text-muted";
         status.textContent = msgs.sending;
         try {
           const res = await fetch(form.dataset.endpoint!, {
@@ -79,11 +79,11 @@ const input = "w-full rounded-xl border border-line bg-paper px-4 py-2.5 outline
           if (!res.ok || String(json.success) !== "true") throw new Error(json.message || "Send failed");
           form.reset();
           newCaptcha();
-          status.className = "form-status min-h-5 text-sm text-emerald-700";
+          status.className = "form-status min-h-5 text-base text-emerald-700";
           status.textContent = msgs.sent;
         } catch (err) {
           console.error(err);
-          status.className = "form-status min-h-5 text-sm text-red-600";
+          status.className = "form-status min-h-5 text-base text-red-600";
           status.textContent = msgs.error;
         } finally {
           btn.disabled = false;

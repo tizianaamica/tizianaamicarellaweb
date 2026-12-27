@@ -29,7 +29,7 @@ export const ui = {
     metaDescription:
       "Backend and full-stack developer in A Coruña (Spain). Node.js, TypeScript, NestJS and React. I modernize legacy systems without breaking what already works.",
     skip: "Skip to content",
-    nav: { home: "Home", experience: "Experience", projects: "Case studies", skills: "Skills", contact: "Contact" },
+    nav: { experience: "Experience", projects: "Case studies", skills: "Skills", education: "Education", contact: "Contact" },
     role: "Backend & Full-Stack Developer (Node.js)",
     location: "A Coruña, Spain · On-site, hybrid or remote",
     available: "Available now",
@@ -44,27 +44,16 @@ export const ui = {
       after: "After",
       legacy: ["PL/SQL procedures", "Logic hidden in the database", "Hard to test"],
       modern: ["NestJS microservices", "React interfaces", "Jest tests · Snyk · CI/CD"],
-      hint: "Hover or tap to migrate",
     },
     experienceTitle: "Experience",
-    experienceEyebrow: "2021 → 2026",
     projectsTitle: "Case studies",
-    projectsEyebrow: "Real work, explained",
     projectsIntro:
       "Products I have worked on. The code is private, so each case explains the problem, what I did and the stack.",
-    filters: { all: "All", backend: "Backend", fullstack: "Full-stack" },
-    readCase: "Read the case",
+    categories: { backend: "Backend", fullstack: "Full-stack" },
     skillsTitle: "Skills",
-    skillsEyebrow: "Toolbox",
     educationTitle: "Education & certificates",
     greeting: "Hi, I'm Tiziana!",
-    timelineTitle: "Timeline",
-    count: { cases: "case studies", certs: "certificates", channels: "channels" },
-    channels: { connect: "Connect", code: "View code", write: "Write" },
-    cardHint: "Backend · Full-stack",
-    menu: "Menu",
     contactTitle: "Contact",
-    contactEyebrow: "Let's work together",
     contactIntro:
       "I am looking for a backend or full-stack role with Node.js and TypeScript. Write to me and I will answer soon.",
     downloadCv: "Download CV",
@@ -89,11 +78,15 @@ export const ui = {
     whatIDid: "What I did",
     stack: "Stack",
     role_: "Role",
+    company: "Company",
+    period: "Dates",
+    type: "Type",
+    nextCase: "Next case",
+    languages: "Languages",
     website: "Website",
     visitWebsite: "Visit website",
     comingSoon: "Coming soon",
     footer: "Built with Astro and Tailwind CSS. No tracking cookies.",
-    switchLang: "ES",
     switchLangLabel: "Ver en español",
   },
   es: {
@@ -101,7 +94,7 @@ export const ui = {
     metaDescription:
       "Desarrolladora backend y full-stack en A Coruña. Node.js, TypeScript, NestJS y React. Modernizo sistemas legacy sin romper lo que ya funciona.",
     skip: "Saltar al contenido",
-    nav: { home: "Inicio", experience: "Experiencia", projects: "Casos de estudio", skills: "Habilidades", contact: "Contacto" },
+    nav: { experience: "Experiencia", projects: "Casos de estudio", skills: "Habilidades", education: "Formación", contact: "Contacto" },
     role: "Desarrolladora Backend y Full-Stack (Node.js)",
     location: "A Coruña · Presencial, híbrido o remoto",
     available: "Disponible ya",
@@ -116,27 +109,16 @@ export const ui = {
       after: "Después",
       legacy: ["Procedimientos PL/SQL", "Lógica escondida en la base de datos", "Difícil de probar"],
       modern: ["Microservicios NestJS", "Interfaces en React", "Tests Jest · Snyk · CI/CD"],
-      hint: "Pasa el ratón o toca para migrar",
     },
     experienceTitle: "Experiencia",
-    experienceEyebrow: "2021 → 2026",
     projectsTitle: "Casos de estudio",
-    projectsEyebrow: "Trabajo real, explicado",
     projectsIntro:
       "Productos en los que he trabajado. El código es privado, así que cada caso explica el problema, lo que hice y el stack.",
-    filters: { all: "Todos", backend: "Backend", fullstack: "Full-stack" },
-    readCase: "Leer el caso",
+    categories: { backend: "Backend", fullstack: "Full-stack" },
     skillsTitle: "Habilidades",
-    skillsEyebrow: "Herramientas",
     educationTitle: "Formación y certificados",
     greeting: "¡Hola, soy Tiziana!",
-    timelineTitle: "Línea de tiempo",
-    count: { cases: "casos", certs: "certificados", channels: "canales" },
-    channels: { connect: "Conectar", code: "Ver código", write: "Escribir" },
-    cardHint: "Backend · Full-stack",
-    menu: "Menú",
     contactTitle: "Contacto",
-    contactEyebrow: "Trabajemos juntos",
     contactIntro:
       "Busco un puesto backend o full-stack con Node.js y TypeScript. Escríbeme y te respondo pronto.",
     downloadCv: "Descargar CV",
@@ -161,11 +143,15 @@ export const ui = {
     whatIDid: "Lo que hice",
     stack: "Stack",
     role_: "Rol",
+    company: "Empresa",
+    period: "Fechas",
+    type: "Tipo",
+    nextCase: "Siguiente caso",
+    languages: "Idiomas",
     website: "Web",
     visitWebsite: "Visitar la web",
     comingSoon: "Próximamente",
     footer: "Hecho con Astro y Tailwind CSS. Sin cookies de rastreo.",
-    switchLang: "EN",
     switchLangLabel: "View in English",
   },
 } as const;
@@ -419,8 +405,6 @@ export interface Cert {
   date: L<string>;
   title: L<string>;
   description: L<string>;
-  tags: Label[];
-  tone: "brand" | "amber" | "violet" | "rose";
 }
 
 export const education: Cert[] = [
@@ -432,8 +416,6 @@ export const education: Cert[] = [
       en: "Universidad Nacional Experimental del Táchira. Strong base in algorithms, databases and software design.",
       es: "Universidad Nacional Experimental del Táchira. Base sólida en algoritmos, bases de datos y diseño de software.",
     },
-    tags: [{ en: "Software Engineering", es: "Ingeniería de software" }, { en: "Databases", es: "Bases de datos" }],
-    tone: "brand",
   },
   {
     issuer: "Platzi",
@@ -443,8 +425,6 @@ export const education: Cert[] = [
       en: "Frontend and backend path: JavaScript, Node.js, APIs and modern tooling.",
       es: "Ruta de frontend y backend: JavaScript, Node.js, APIs y herramientas modernas.",
     },
-    tags: ["JavaScript", "Node.js", "Web"],
-    tone: "amber",
   },
   {
     issuer: "freeCodeCamp",
@@ -454,8 +434,6 @@ export const education: Cert[] = [
       en: "Certification on Node.js, Express, data modeling and REST APIs.",
       es: "Certificación de Node.js, Express, modelado de datos y APIs REST.",
     },
-    tags: ["Node.js", "Express", { en: "REST APIs", es: "APIs REST" }],
-    tone: "violet",
   },
   {
     issuer: "Vitae Consultores",
@@ -465,8 +443,6 @@ export const education: Cert[] = [
       en: "Clear communication, feedback and teamwork in software teams.",
       es: "Comunicación clara, feedback y trabajo en equipo en equipos de software.",
     },
-    tags: ["Soft skills", { en: "Teamwork", es: "Trabajo en equipo" }],
-    tone: "rose",
   },
 ];
 

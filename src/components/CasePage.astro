@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import { ui, paths, site, type Lang, type CaseStudy } from "../data/content";
+import { ui, paths, site, cases, type Lang, type CaseStudy } from "../data/content";
 
 const { lang, c } = Astro.props as { lang: Lang; c: CaseStudy };
 const t = ui[lang];
 const other: Lang = lang === "en" ? "es" : "en";
+const next = cases[(cases.findIndex((x) => x.slug === c.slug) + 1) % cases.length];
 ---
 
 <Base
@@ -13,55 +14,52 @@ const other: Lang = lang === "en" ? "es" : "en";
   description={c.tagline[lang]}
   altPath={paths.project(other, c.slug)}
 >
-  <article class="mx-auto max-w-3xl px-5 py-12">
-    <a href={`${paths.home[lang]}#projects`} class="text-sm font-semibold text-brand hover:underline">← {t.back}</a>
-    <p class="eyebrow mt-8">{t.filters[c.category]} · {c.period}</p>
-    <h1 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl" transition:name={`case-title-${c.slug}`}>
+  <article class="wrap py-10 lg:py-14">
+    <a href={`${paths.home[lang]}#projects`} class="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">← {t.back}</a>
+    <h1 class="mt-6 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl" transition:name={`case-title-${c.slug}`}>
       {c.title[lang]}
     </h1>
-    <p class="mt-3 text-lg text-muted">{c.tagline[lang]}</p>
+    <p class="mt-4 max-w-2xl text-xl text-muted">{c.tagline[lang]}</p>
 
-    <dl class="card mt-8 grid gap-4 p-5 sm:grid-cols-2">
-      <div><dt class="text-xs font-semibold uppercase text-muted">{t.role_}</dt><dd class="font-medium">{c.role[lang]}</dd></div>
-      <div><dt class="text-xs font-semibold uppercase text-muted">{lang === "en" ? "Company" : "Empresa"}</dt><dd class="font-medium">{c.company}</dd></div>
-      {
-        c.website && (
-          <div>
-            <dt class="text-xs font-semibold uppercase text-muted">{t.website}</dt>
-            <dd class="font-medium">
-              {c.website === "soon" ? (
-                t.comingSoon
-              ) : (
-                <a href={c.website} target="_blank" rel="noopener noreferrer" class="text-brand hover:underline">{t.visitWebsite}</a>
-              )}
-            </dd>
-          </div>
-        )
-      }
-    </dl>
+    <div class="mt-10 grid gap-x-16 gap-y-10 border-t border-line pt-10 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <dl class="grid grid-cols-2 content-start gap-x-6 gap-y-5 text-base lg:order-2 lg:grid-cols-1">
+        <div><dt class="text-muted">{t.company}</dt><dd class="font-semibold">{c.company}</dd></div>
+        <div><dt class="text-muted">{t.period}</dt><dd class="font-semibold">{c.period}</dd></div>
+        <div><dt class="text-muted">{t.role_}</dt><dd class="font-semibold">{c.role[lang]}</dd></div>
+        <div><dt class="text-muted">{t.type}</dt><dd class="font-semibold">{t.categories[c.category]}</dd></div>
+        {
+          c.website && (
+            <div>
+              <dt class="text-muted">{t.website}</dt>
+              <dd class="font-semibold">
+                {c.website === "soon" ? (
+                  t.comingSoon
+                ) : (
+                  <a href={c.website} target="_blank" rel="noopener noreferrer" class="text-brand underline underline-offset-4">{t.visitWebsite}</a>
+                )}
+              </dd>
+            </div>
+          )
+        }
+        <div class="col-span-full"><dt class="text-muted">{t.stack}</dt><dd class="font-semibold">{c.stack.join(", ")}</dd></div>
+      </dl>
 
-    <h2 class="mt-10 text-xl font-bold">{t.problem}</h2>
-    <p class="mt-3 leading-relaxed text-muted">{c.problem[lang]}</p>
+      <div class="max-w-prose lg:order-1">
+        <h2 class="font-display text-2xl font-bold">{t.problem}</h2>
+        <p class="mt-3">{c.problem[lang]}</p>
 
-    <h2 class="mt-10 text-xl font-bold">{t.whatIDid}</h2>
-    <ul class="mt-3 space-y-3">
-      {
-        c.did[lang].map((d) => (
-          <li class="flex gap-3 leading-relaxed text-muted">
-            <span class="mt-2 size-2 shrink-0 rounded-full bg-brand" />
-            <span>{d}</span>
-          </li>
-        ))
-      }
-    </ul>
+        <h2 class="mt-10 font-display text-2xl font-bold">{t.whatIDid}</h2>
+        <ul class="mt-3 list-disc space-y-3 pl-5 marker:text-brand">
+          {c.did[lang].map((d) => <li class="pl-1">{d}</li>)}
+        </ul>
+      </div>
+    </div>
 
-    <h2 class="mt-10 text-xl font-bold">{t.stack}</h2>
-    <ul class="mt-3 flex flex-wrap gap-2">
-      {c.stack.map((s) => <li class="rounded-md bg-brand-soft px-2.5 py-1 font-mono text-sm text-brand-dark">{s}</li>)}
-    </ul>
-
-    <div class="mt-12 flex flex-wrap gap-3 border-t border-line pt-8">
-      <a href={`${paths.home[lang]}#projects`} class="btn-ghost">← {t.back}</a>
+    <div class="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
+      <a href={paths.project(lang, next.slug)} class="group">
+        <span class="block text-base text-muted">{t.nextCase}</span>
+        <span class="font-display text-xl font-bold group-hover:text-brand">{next.title[lang]} →</span>
+      </a>
       <a href={`${paths.home[lang]}#contact`} class="btn-primary">{t.ctaContact}</a>
     </div>
   </article>
