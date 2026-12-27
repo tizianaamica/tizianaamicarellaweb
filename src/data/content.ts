@@ -11,6 +11,7 @@ export const site = {
   linkedin: "https://linkedin.com/in/tizianaamica",
   github: "https://github.com/tizianaamica",
   photo: "/tiziana-amicarella.jpg",
+  photoSmall: "/tiziana-amicarella-600.webp",
   cv: {
     en: "/cv/tizianaamicarella-cv-en.pdf",
     es: "/cv/tizianaamicarella-cv-es.pdf",
@@ -19,6 +20,7 @@ export const site = {
 
 export const paths = {
   home: { en: "/", es: "/es/" },
+  privacy: { en: "/privacy/", es: "/es/privacidad/" },
   project: (lang: Lang, slug: string) =>
     lang === "en" ? `/projects/${slug}/` : `/es/proyectos/${slug}/`,
 };
@@ -74,6 +76,7 @@ export const ui = {
       sending: "Sending...",
       sent: "Message sent!",
       error: "Could not send. Email me at tizianaamicarella.tag@gmail.com",
+      empty: "Please fill in your name and message.",
       wrongCaptcha: "The math result is incorrect.",
     },
     back: "Back to case studies",
@@ -142,6 +145,7 @@ export const ui = {
       sending: "Enviando...",
       sent: "¡Mensaje enviado!",
       error: "No se pudo enviar. Escríbeme a tizianaamicarella.tag@gmail.com",
+      empty: "Escribe tu nombre y un mensaje.",
       wrongCaptcha: "El resultado matemático es incorrecto.",
     },
     back: "Volver a los casos",

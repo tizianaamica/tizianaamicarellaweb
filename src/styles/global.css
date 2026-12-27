@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-legacy: #b45309;
   --color-ink: #1f2b2d;
@@ -29,6 +29,11 @@
   /* Lists separated by thin lines, without boxes. */
   .rows > * + * { @apply border-t border-line; }
   .row { @apply grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[10rem_minmax(0,1fr)]; }
+  .legal > * { @apply max-w-prose; }
+  .legal h1 { @apply font-display text-4xl font-extrabold tracking-tight; }
+  .legal h2 { @apply mt-8 font-display text-xl font-bold; }
+  .legal p { @apply mt-2; }
+  .legal .date { @apply text-muted; }
   .case { @apply py-6; }
   .rows > :first-child { @apply pt-0; }
   .rows > :last-child { @apply pb-0; }

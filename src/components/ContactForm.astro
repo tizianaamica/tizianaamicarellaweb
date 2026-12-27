@@ -1,5 +1,5 @@
 ---
-import { ui, site, type Lang } from "../data/content";
+import { ui, site, paths, type Lang } from "../data/content";
 const { lang } = Astro.props as { lang: Lang };
 const f = ui[lang].form;
 const input = "w-full rounded-lg border border-muted/60 bg-white px-3 py-2.5 focus:border-brand";
@@ -8,7 +8,7 @@ const input = "w-full rounded-lg border border-muted/60 bg-white px-3 py-2.5 foc
 <form
   class="contact-form flex flex-col gap-3"
   data-endpoint={`https://formsubmit.co/ajax/${site.email}`}
-  data-msgs={JSON.stringify({ sending: f.sending, sent: f.sent, error: f.error, wrong: f.wrongCaptcha, captcha: f.captcha })}
+  data-msgs={JSON.stringify({ sending: f.sending, sent: f.sent, empty: f.empty, error: f.error, wrong: f.wrongCaptcha, captcha: f.captcha })}
 >
   <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <label class="-mb-1 font-semibold" for={`name-${lang}`}>{f.name}</label>
@@ -23,7 +23,7 @@ const input = "w-full rounded-lg border border-muted/60 bg-white px-3 py-2.5 foc
   </div>
   <label class="flex items-start gap-2 text-base text-muted">
     <input type="checkbox" required class="mt-1 size-5 shrink-0 accent-brand" />
-    <span>{f.consent} <a class="text-brand underline" href={`/privacy.html?lang=${lang}`} target="_blank">{f.privacy}</a>.</span>
+    <span>{f.consent} <a class="text-brand underline" href={paths.privacy[lang]} target="_blank">{f.privacy}</a>.</span>
   </label>
   <button type="submit" class="btn-primary justify-center">{f.send}</button>
   <p class="form-status min-h-5 text-base" role="status" aria-live="polite"></p>
@@ -49,6 +49,12 @@ const input = "w-full rounded-lg border border-muted/60 bg-white px-3 py-2.5 foc
         e.preventDefault();
         const data = new FormData(form);
         if (String(data.get("_honey") ?? "") !== "") return;
+        // "required" accepts text made only of spaces.
+        if (!String(data.get("name")).trim() || !String(data.get("message")).trim()) {
+          status.textContent = msgs.empty;
+          status.className = "form-status min-h-5 text-base text-red-600";
+          return;
+        }
         if (Number(data.get("captcha")) !== answer) {
           status.textContent = msgs.wrong;
           status.className = "form-status min-h-5 text-base text-red-600";
