@@ -167,7 +167,7 @@ export const ui = {
 type L<T> = { en: T; es: T };
 
 export interface Job {
-  period: string;
+  period: L<string>;
   role: L<string>;
   company: string;
   summary: L<string>;
@@ -177,7 +177,7 @@ export interface Job {
 
 export const experience: Job[] = [
   {
-    period: "2024 – 2026",
+    period: { en: "2024 – Present", es: "2024 – Actualidad" },
     role: { en: "Full Stack Developer", es: "Desarrolladora Full Stack" },
     company: "Plexus Tech",
     summary: {
@@ -188,7 +188,7 @@ export const experience: Job[] = [
     caseSlug: "legacy-to-nestjs",
   },
   {
-    period: "2022 – 2024",
+    period: { en: "2022 – 2024", es: "2022 – 2024" },
     role: { en: "Backend Developer", es: "Desarrolladora Backend" },
     company: "Hamal Solutions",
     summary: {
@@ -199,7 +199,7 @@ export const experience: Job[] = [
     caseSlug: "label-generator",
   },
   {
-    period: "2023",
+    period: { en: "2023", es: "2023" },
     role: { en: "Backend Developer (in parallel)", es: "Desarrolladora Backend (en paralelo)" },
     company: "Nelumbo Consultores",
     summary: {
@@ -210,7 +210,7 @@ export const experience: Job[] = [
     caseSlug: "oracle-rest-apis",
   },
   {
-    period: "2021 – 2022",
+    period: { en: "2021 – 2022", es: "2021 – 2022" },
     role: { en: "Backend Developer", es: "Desarrolladora Backend" },
     company: "iBookWePlay · Retos.io",
     summary: {
@@ -226,7 +226,7 @@ export interface CaseStudy {
   slug: string;
   category: Category;
   company: string;
-  period: string;
+  period: L<string>;
   title: L<string>;
   tagline: L<string>;
   role: L<string>;
@@ -240,7 +240,7 @@ export const cases: CaseStudy[] = [
     slug: "legacy-to-nestjs",
     category: "fullstack",
     company: "Plexus Tech",
-    period: "2024 – 2026",
+    period: { en: "2024 – Present", es: "2024 – Actualidad" },
     title: { en: "From PL/SQL to NestJS microservices", es: "De PL/SQL a microservicios NestJS" },
     tagline: {
       en: "Modernizing an airline HR platform without stopping it.",
@@ -273,7 +273,7 @@ export const cases: CaseStudy[] = [
     slug: "label-generator",
     category: "fullstack",
     company: "Hamal Solutions",
-    period: "2022 – 2024",
+    period: { en: "2022 – 2024", es: "2022 – 2024" },
     title: { en: "Digital label generator", es: "Generador de etiquetas digitales" },
     tagline: {
       en: "Custom product labels, from configuration to batch generation.",
@@ -304,7 +304,7 @@ export const cases: CaseStudy[] = [
     slug: "oracle-rest-apis",
     category: "backend",
     company: "Nelumbo Consultores",
-    period: "2023",
+    period: { en: "2023", es: "2023" },
     title: { en: "REST APIs on top of Oracle", es: "APIs REST sobre Oracle" },
     tagline: {
       en: "A modern TypeScript API layer over an Oracle database.",
@@ -333,7 +333,7 @@ export const cases: CaseStudy[] = [
     slug: "sports-platform",
     category: "backend",
     company: "iBookWePlay · Retos.io",
-    period: "2021 – 2022",
+    period: { en: "2021 – 2022", es: "2021 – 2022" },
     title: { en: "Sports activities platform", es: "Plataforma de actividades deportivas" },
     tagline: {
       en: "The backend of a social network for 20+ sports.",
