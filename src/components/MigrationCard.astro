@@ -4,17 +4,28 @@ const { lang } = Astro.props as { lang: Lang };
 const m = ui[lang].migration;
 ---
 
-<figure class="mt-12 rounded-2xl bg-paper p-6 sm:p-8">
+<figure class="migration mt-12">
   <figcaption class="font-display text-lg font-bold">{m.title}</figcaption>
-  <div class="mt-5 grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-8">
-    <div>
-      <p class="font-semibold text-muted">{m.before}</p>
+  <div class="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-4">
+    <div class="rounded-2xl border border-dashed border-legacy/50 bg-amber-50/60 p-5">
+      <p class="font-semibold text-legacy">{m.before}</p>
       <ul class="mt-2 space-y-1.5">{m.legacy.map((x) => <li>{x}</li>)}</ul>
     </div>
-    <span class="rotate-90 justify-self-start text-2xl text-brand sm:self-center sm:rotate-0" aria-hidden="true">→</span>
-    <div>
-      <p class="font-semibold text-brand">{m.after}</p>
+    <span class="grid size-10 rotate-90 place-items-center place-self-center rounded-full bg-brand text-white sm:rotate-0" aria-hidden="true">
+      <span class="arrow transition duration-500">→</span>
+    </span>
+    <div class="modern rounded-2xl border border-brand/40 bg-brand-soft p-5 transition duration-500">
+      <p class="font-semibold text-brand-dark">{m.after}</p>
       <ul class="mt-2 space-y-1.5">{m.modern.map((x) => <li>{x}</li>)}</ul>
     </div>
   </div>
 </figure>
+
+<style>
+  .migration:hover .modern { border-color: var(--color-brand); transform: translateY(-3px); }
+  .migration:hover .arrow { transform: rotate(360deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .arrow, .modern { transition: none; }
+    .migration:hover .modern { transform: none; }
+  }
+</style>

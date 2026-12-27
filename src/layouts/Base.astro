@@ -23,9 +23,9 @@ const home = paths.home[lang];
 const other: Lang = lang === "en" ? "es" : "en";
 // The phone header only has room for three links.
 const nav = [
+  { id: "skills", text: t.nav.skills, mobile: false },
   { id: "experience", text: t.nav.experience, mobile: true },
   { id: "projects", text: t.nav.projects, mobile: true },
-  { id: "skills", text: t.nav.skills, mobile: false },
   { id: "education", text: t.nav.education, mobile: false },
   { id: "contact", text: t.nav.contact, mobile: true },
 ];
@@ -72,7 +72,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

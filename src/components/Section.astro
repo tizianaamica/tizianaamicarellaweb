@@ -4,7 +4,7 @@ interface Props { id: string; title: string; intro?: string }
 const { id, title, intro } = Astro.props;
 ---
 
-<section id={id} class="wrap">
+<section id={id} class="page-section wrap">
   <div class="grid gap-x-12 gap-y-8 border-t border-line py-14 lg:grid-cols-[240px_minmax(0,1fr)] lg:py-16">
     <div>
       <h2 class="font-display text-2xl font-bold tracking-tight text-balance">{title}</h2>
@@ -13,3 +13,8 @@ const { id, title, intro } = Astro.props;
     <div class="min-w-0"><slot /></div>
   </div>
 </section>
+
+<style>
+  /* The hero band already draws the line above the first section. */
+  :global(div) + .page-section > div { border-top: 0; }
+</style>

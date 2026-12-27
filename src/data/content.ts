@@ -33,6 +33,7 @@ export const ui = {
     role: "Backend & Full-Stack Developer (Node.js)",
     location: "A Coruña, Spain · On-site, hybrid or remote",
     available: "Available now",
+    cardHint: "Backend · Full-stack · Node.js",
     headline: "I modernize legacy systems without breaking what already works.",
     intro:
       "Since 2021 I have built and maintained production software: a sports-activity platform, a digital label generator and an airline HR platform with more than 50 microservices. I move business logic from old code to Node.js/NestJS and React, with tests and up-to-date dependencies.",
@@ -98,6 +99,7 @@ export const ui = {
     role: "Desarrolladora Backend y Full-Stack (Node.js)",
     location: "A Coruña · Presencial, híbrido o remoto",
     available: "Disponible ya",
+    cardHint: "Backend · Full-stack · Node.js",
     headline: "Modernizo sistemas legacy sin romper lo que ya funciona.",
     intro:
       "Desde 2021 desarrollo y mantengo software en producción: una plataforma de actividades deportivas, un generador de etiquetas digitales y una plataforma de RR. HH. de una aerolínea con más de 50 microservicios. Llevo la lógica de negocio de código antiguo a Node.js/NestJS y React, con tests y dependencias al día.",

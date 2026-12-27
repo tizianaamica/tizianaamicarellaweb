@@ -1,0 +1,37 @@
+---
+import Icon from "./Icon.astro";
+import { site, ui, type Lang } from "../data/content";
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+
+<div class="profile-card mx-auto w-full max-w-[300px] rounded-3xl border border-line bg-white p-3 shadow-xl shadow-brand/10 transition duration-500">
+  <div class="flex items-center justify-between px-2 pb-2.5 pt-1 text-[13px] font-semibold">
+    <span class="flex items-center gap-1.5 font-mono text-xs text-muted">
+      <span class="grid size-5 place-items-center rounded-md bg-brand font-display text-[9px] font-extrabold text-white" aria-hidden="true">TA</span>
+      tizianaamica.com
+    </span>
+    <span class="flex items-center gap-1.5 text-emerald-700">
+      <span class="size-1.5 rounded-full bg-emerald-500"></span>{t.available}
+    </span>
+  </div>
+  <img
+    src={site.photo}
+    alt={`${site.name} - ${t.role}`}
+    width="300"
+    height="300"
+    class="aspect-square w-full rounded-2xl bg-paper object-cover"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="px-2 pb-1 pt-3">
+    <p class="font-display text-lg font-bold">{site.name}</p>
+    <p class="text-[15px] font-medium text-brand">{t.cardHint}</p>
+    <p class="mt-1 flex items-center gap-1 text-xs text-muted"><Icon name="pin" class="size-3.5 shrink-0" /> {t.location}</p>
+  </div>
+</div>
+
+<style>
+  .profile-card:hover { transform: rotate(-1.5deg) translateY(-4px); }
+  @media (prefers-reduced-motion: reduce) { .profile-card:hover { transform: none; } }
+</style>
