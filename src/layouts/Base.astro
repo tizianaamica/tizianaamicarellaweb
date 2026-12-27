@@ -84,7 +84,7 @@ const jsonLd = {
             <span class="block text-xs text-muted">Backend &amp; Full-Stack Dev</span>
           </span>
         </a>
-        <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+        <nav aria-label={lang === "en" ? "Main" : "Principal"} class="hidden items-center gap-1 md:flex">
           <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#home`}>{t.nav.home}</a>
           <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#projects`}>{t.nav.projects}</a>
           <a class="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-brand" href={`${home}#education`}>{t.educationTitle}</a>
@@ -94,7 +94,7 @@ const jsonLd = {
           <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
           <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
           <a class="hidden size-9 place-items-center rounded-lg text-muted hover:bg-brand-soft hover:text-brand sm:grid" href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" /></a>
-          <div class="ml-1 flex rounded-full border border-line bg-paper p-0.5 font-mono text-xs font-semibold" role="group" aria-label="Language">
+          <div class="ml-1 flex rounded-full border border-line bg-paper p-0.5 font-mono text-xs font-semibold" role="group" aria-label={lang === "en" ? "Language" : "Idioma"}>
             {lang === "es"
               ? <span class="rounded-full bg-brand px-2.5 py-1 text-white" aria-current="true">ES</span>
               : <a href={altPath} hreflang="es" lang="es" class="rounded-full px-2.5 py-1 text-muted hover:text-brand" title="Ver en español">ES</a>}
@@ -104,7 +104,7 @@ const jsonLd = {
           </div>
         </div>
       </div>
-      <nav aria-label="Mobile" class="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
+      <nav aria-label={lang === "en" ? "Mobile" : "Móvil"} class="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
         <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#projects`}>{t.nav.projects}</a>
         <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#education`}>{t.educationTitle}</a>
         <a class="shrink-0 rounded-lg px-3 py-1.5 text-sm text-muted" href={`${home}#contact`}>{t.nav.contact}</a>
@@ -121,7 +121,7 @@ const jsonLd = {
         <div class="flex gap-4">
           <a class="hover:text-brand" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a class="hover:text-brand" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="hover:text-brand" href="/privacy.html">{lang === "en" ? "Privacy" : "Privacidad"}</a>
+          <a class="hover:text-brand" href={`/privacy.html?lang=${lang}`}>{lang === "en" ? "Privacy" : "Privacidad"}</a>
         </div>
       </div>
     </footer>

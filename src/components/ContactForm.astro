@@ -23,7 +23,7 @@ const input = "w-full rounded-xl border border-line bg-paper px-4 py-2.5 outline
   </div>
   <label class="flex items-start gap-2 text-sm text-muted">
     <input type="checkbox" required class="mt-1 accent-brand" />
-    <span>{f.consent} <a class="text-brand underline" href="/privacy.html" target="_blank">{f.privacy}</a>.</span>
+    <span>{f.consent} <a class="text-brand underline" href={`/privacy.html?lang=${lang}`} target="_blank">{f.privacy}</a>.</span>
   </label>
   <button type="submit" class="btn-primary justify-center">{f.send}</button>
   <p class="form-status min-h-5 text-sm" role="status" aria-live="polite"></p>

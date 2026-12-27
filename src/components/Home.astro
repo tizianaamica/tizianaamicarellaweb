@@ -4,7 +4,7 @@ import ContactForm from "./ContactForm.astro";
 import SectionHeader from "./SectionHeader.astro";
 import CvButton from "./CvButton.astro";
 import Icon from "./Icon.astro";
-import { site, ui, paths, experience, cases, skills, education, languages, type Lang } from "../data/content";
+import { site, ui, paths, experience, cases, skills, education, languages, label, type Lang } from "../data/content";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -12,13 +12,13 @@ const es = lang === "es";
 
 const heroChips = [
   "Node.js", "TypeScript", "NestJS", "Express", "React", "Remix", "PostgreSQL", "MySQL",
-  "Oracle · PL/SQL", "Microservices", "REST APIs", "Jest", "Cypress", "Docker", "Jenkins", "Tailwind CSS",
+  "Oracle · PL/SQL", es ? "Microservicios" : "Microservices", es ? "APIs REST" : "REST APIs", "Jest", "Cypress", "Docker", "Jenkins", "Tailwind CSS",
 ];
 
 // Horizontal timeline: jobs and studies, oldest first.
 type Kind = "job" | "study";
 const timeline: { date: string; title: string; sub: string; kind: Kind; href?: string }[] = [
-  { date: "2016", title: "UNET", sub: es ? "Empieza Ingeniería Informática" : "Starts Informatics Engineering", kind: "study" },
+  { date: "2016", title: "UNET", sub: es ? "Empieza Ingeniería en Informática" : "Starts Informatics Engineering", kind: "study" },
   { date: es ? "Jun 2021" : "Jun 2021", title: "freeCodeCamp", sub: "Back End & APIs", kind: "study" },
   ...[...experience].reverse().map((j) => ({
     date: j.period,
@@ -27,7 +27,7 @@ const timeline: { date: string; title: string; sub: string; kind: Kind; href?: s
     kind: "job" as Kind,
     href: j.caseSlug ? paths.project(lang, j.caseSlug) : undefined,
   })),
-  { date: es ? "Dic 2023" : "Dec 2023", title: "UNET", sub: es ? "Ingeniera Informática" : "Informatics Engineer", kind: "study" },
+  { date: es ? "Dic 2023" : "Dec 2023", title: "UNET", sub: es ? "Ingeniera en Informática" : "Degree in Informatics Engineering", kind: "study" },
   { date: es ? "Feb 2025" : "Feb 2025", title: "Vitae Consultores", sub: es ? "Comunicación técnica" : "Tech communication", kind: "study" },
 ];
 // Keep chronological order by first year in the date.
@@ -210,7 +210,7 @@ const toneClass = {
             <h3 class="mt-2 font-display font-bold">{e.title[lang]}</h3>
             <p class="mt-1 text-sm text-muted">{e.description[lang]}</p>
             <div class="mt-3 flex flex-wrap gap-1.5">
-              {e.tags.map((tag) => <span class="rounded-md border border-line bg-paper px-2 py-0.5 text-xs text-muted">{tag}</span>)}
+              {e.tags.map((tag) => <span class="rounded-md border border-line bg-paper px-2 py-0.5 text-xs text-muted">{label(tag, lang)}</span>)}
             </div>
           </div>
         </li>
@@ -223,7 +223,7 @@ const toneClass = {
           skills.map((g) => (
             <div>
               <p class="text-xs font-semibold uppercase tracking-wide text-muted">{g.group[lang]}</p>
-              <p class="mt-1 text-sm">{g.items.join(" · ")}</p>
+              <p class="mt-1 text-sm">{g.items.map((i) => label(i, lang)).join(" · ")}</p>
             </div>
           ))
         }

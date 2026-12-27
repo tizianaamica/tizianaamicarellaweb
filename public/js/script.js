@@ -5,7 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let num1, num2, captchaAnswer;
 
-  const savedLang = localStorage.getItem("site_language") || "en";
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const savedLang = urlLang || localStorage.getItem("site_language") || "en";
   if (savedLang === "es") {
     setLanguage("es");
   }
@@ -146,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       try {
         const response = await fetch(
-          "https://formsubmit.co/ajax/dev.tiziana@gmail.com",
+          "https://formsubmit.co/ajax/tizianaamicarella.tag@gmail.com",
           {
             method: "POST",
             headers: {
@@ -176,8 +177,8 @@ document.addEventListener("DOMContentLoaded", () => {
       } catch (error) {
         console.error(error);
         btn.innerHTML = isEs
-          ? "No se pudo enviar. Escríbeme a dev.tiziana@gmail.com"
-          : "Could not send. Email me at dev.tiziana@gmail.com";
+          ? "No se pudo enviar. Escríbeme a tizianaamicarella.tag@gmail.com"
+          : "Could not send. Email me at tizianaamicarella.tag@gmail.com";
         btn.style.backgroundColor = "#dc2626";
       } finally {
         setTimeout(() => {
