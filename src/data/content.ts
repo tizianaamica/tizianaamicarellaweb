@@ -12,8 +12,8 @@ export const site = {
   github: "https://github.com/tizianaamica",
   photo: "/tiziana-amicarella.jpg",
   cv: {
-    en: "https://drive.google.com/uc?export=download&id=1gXDl-eK2L0ZqXwD4RwkhwhSCLJWr4u2O",
-    es: "https://drive.google.com/uc?export=download&id=1Wc63cke3no5AkaO5h17grk6orcSjBq56",
+    en: "/cv/tizianaamicarella-cv-en.pdf",
+    es: "/cv/tizianaamicarella-cv-es.pdf",
   },
 };
 
@@ -165,6 +165,10 @@ export const ui = {
 } as const;
 
 type L<T> = { en: T; es: T };
+
+/** Same text in both languages, or one per language. */
+export type Label = string | L<string>;
+export const label = (x: Label, lang: Lang) => (typeof x === "string" ? x : x[lang]);
 
 export interface Job {
   period: L<string>;
@@ -362,9 +366,9 @@ export const cases: CaseStudy[] = [
   },
 ];
 
-export const skills: { group: L<string>; items: string[] }[] = [
-  { group: { en: "Backend & APIs", es: "Backend y APIs" }, items: ["Node.js", "TypeScript", "NestJS", "Express", "REST APIs", "Microservices", "Java / Spring Boot"] },
-  { group: { en: "Frontend", es: "Frontend" }, items: ["React", "Remix", "Tailwind CSS", "HTML5", "SASS"] },
+export const skills: { group: L<string>; items: Label[] }[] = [
+  { group: { en: "Backend & APIs", es: "Backend y APIs" }, items: ["Node.js", "TypeScript", "NestJS", "Express", { en: "REST APIs", es: "APIs REST" }, { en: "Microservices", es: "Microservicios" }, "Java / Spring Boot"] },
+  { group: { en: "Frontend", es: "Frontend" }, items: ["React", "Remix", "Tailwind CSS", "HTML5", "Sass"] },
   { group: { en: "Databases", es: "Bases de datos" }, items: ["PostgreSQL", "MySQL", "Oracle", "PL/SQL", "Hibernate"] },
   { group: { en: "Cloud & DevOps", es: "Cloud y DevOps" }, items: ["Docker", "AWS", "Azure", "Jenkins", "Nomad", "Consul", "Git / GitHub"] },
   { group: { en: "Testing & quality", es: "Testing y calidad" }, items: ["Jest", "Cypress", "JUnit", "Mockito", "Snyk", "TDD", "Clean Architecture"] },
@@ -375,7 +379,7 @@ export interface Cert {
   date: L<string>;
   title: L<string>;
   description: L<string>;
-  tags: string[];
+  tags: Label[];
   tone: "brand" | "amber" | "violet" | "rose";
 }
 
@@ -383,12 +387,12 @@ export const education: Cert[] = [
   {
     issuer: "UNET",
     date: { en: "2016 – 2023", es: "2016 – 2023" },
-    title: { en: "Informatics Engineer", es: "Ingeniería Informática" },
+    title: { en: "Degree in Informatics Engineering", es: "Ingeniera en Informática" },
     description: {
       en: "Universidad Nacional Experimental del Táchira. Strong base in algorithms, databases and software design.",
       es: "Universidad Nacional Experimental del Táchira. Base sólida en algoritmos, bases de datos y diseño de software.",
     },
-    tags: ["Software Engineering", "Databases"],
+    tags: [{ en: "Software Engineering", es: "Ingeniería de software" }, { en: "Databases", es: "Bases de datos" }],
     tone: "brand",
   },
   {
@@ -407,10 +411,10 @@ export const education: Cert[] = [
     date: { en: "Jun 2021", es: "Jun 2021" },
     title: { en: "Back End Development and APIs", es: "Back End Development and APIs" },
     description: {
-      en: "Certification on Node.js, Express, data modelling and REST APIs.",
+      en: "Certification on Node.js, Express, data modeling and REST APIs.",
       es: "Certificación de Node.js, Express, modelado de datos y APIs REST.",
     },
-    tags: ["Node.js", "Express", "REST APIs"],
+    tags: ["Node.js", "Express", { en: "REST APIs", es: "APIs REST" }],
     tone: "violet",
   },
   {
@@ -421,7 +425,7 @@ export const education: Cert[] = [
       en: "Clear communication, feedback and teamwork in software teams.",
       es: "Comunicación clara, feedback y trabajo en equipo en equipos de software.",
     },
-    tags: ["Soft skills", "Teamwork"],
+    tags: ["Soft skills", { en: "Teamwork", es: "Trabajo en equipo" }],
     tone: "rose",
   },
 ];

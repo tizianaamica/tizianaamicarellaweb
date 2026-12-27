@@ -5,7 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let num1, num2, captchaAnswer;
 
-  const savedLang = localStorage.getItem("site_language") || "en";
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const savedLang = urlLang || localStorage.getItem("site_language") || "en";
   if (savedLang === "es") {
     setLanguage("es");
   }

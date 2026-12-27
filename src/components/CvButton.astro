@@ -12,6 +12,6 @@ const seg = solid ? "border-white/30 hover:bg-brand-dark" : "border-line hover:b
 
 <div class={`inline-flex items-stretch overflow-hidden rounded-xl border text-sm font-semibold ${base}`} role="group" aria-label={t.downloadCv}>
   <span class="inline-flex items-center gap-2 px-4 py-2.5"><Icon name="file" /> {t.downloadCv}</span>
-  <a class={`grid place-items-center border-l px-3 font-mono text-xs ${seg}`} href={site.cv.es} target="_blank" rel="noopener noreferrer" title={t.cvEs} aria-label={t.cvEs}>ES</a>
-  <a class={`grid place-items-center border-l px-3 font-mono text-xs ${seg}`} href={site.cv.en} target="_blank" rel="noopener noreferrer" title={t.cvEn} aria-label={t.cvEn}>EN</a>
+  <a class={`grid place-items-center border-l px-3 font-mono text-xs ${seg}`} href={site.cv.es} download title={t.cvEs} aria-label={t.cvEs}>ES</a>
+  <a class={`grid place-items-center border-l px-3 font-mono text-xs ${seg}`} href={site.cv.en} download title={t.cvEn} aria-label={t.cvEn}>EN</a>
 </div>
