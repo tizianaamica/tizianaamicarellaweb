@@ -37,6 +37,7 @@ timeline.sort((a, b) => yearOf(a.date) - yearOf(b.date));
 // Decorative code headers for case cards (illustrative, not real client code).
 const snippets: Record<string, { from: string; to: string }> = {
   "legacy-to-nestjs": { from: "PROCEDURE p_calc_absences(...)", to: "@Injectable() class AbsencesService" },
+  "erika-spa-nails": { from: "{ service, date, time }", to: "calendar.createAppointment(booking)" },
   "label-generator": { from: "POST /labels/batch", to: "{ format: 'A6', qr: true, qty: 500 }" },
   "oracle-rest-apis": { from: "PACKAGE pkg_clients", to: "router.get('/clients/:id', ...)" },
   "sports-platform": { from: "@PostMapping(\"/events\")", to: "eventService.register(user, event)" },
@@ -181,6 +182,7 @@ const toneClass = {
               <p class="mt-2 line-clamp-2 flex-1 text-sm text-muted">{c.tagline[lang]}</p>
               <div class="mt-4 flex flex-wrap gap-1.5">
                 {c.stack.slice(0, 4).map((s) => <span class="rounded-md border border-line bg-paper px-2 py-0.5 text-xs font-medium text-muted">{s}</span>)}
+                {c.website === "soon" && <span class="rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">{t.website}: {t.comingSoon.toLowerCase()}</span>}
               </div>
             </div>
           </a>
