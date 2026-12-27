@@ -51,7 +51,7 @@ export const ui = {
     projectsTitle: "Case studies",
     projectsEyebrow: "Real work, explained",
     projectsIntro:
-      "Products I worked on in my jobs. The code is private, so each case explains the problem, what I did and the stack.",
+      "Products I have worked on. The code is private, so each case explains the problem, what I did and the stack.",
     filters: { all: "All", backend: "Backend", fullstack: "Full-stack" },
     readCase: "Read the case",
     skillsTitle: "Skills",
@@ -89,6 +89,9 @@ export const ui = {
     whatIDid: "What I did",
     stack: "Stack",
     role_: "Role",
+    website: "Website",
+    visitWebsite: "Visit website",
+    comingSoon: "Coming soon",
     footer: "Built with Astro and Tailwind CSS. No tracking cookies.",
     switchLang: "ES",
     switchLangLabel: "Ver en español",
@@ -158,6 +161,9 @@ export const ui = {
     whatIDid: "Lo que hice",
     stack: "Stack",
     role_: "Rol",
+    website: "Web",
+    visitWebsite: "Visitar la web",
+    comingSoon: "Próximamente",
     footer: "Hecho con Astro y Tailwind CSS. Sin cookies de rastreo.",
     switchLang: "EN",
     switchLangLabel: "View in English",
@@ -237,6 +243,8 @@ export interface CaseStudy {
   problem: L<string>;
   did: L<string[]>;
   stack: string[];
+  /** Public site. "soon" shows a "Coming soon" text instead of a link; use the URL once it is live. */
+  website?: "soon" | `https://${string}`;
 }
 
 export const cases: CaseStudy[] = [
@@ -272,6 +280,38 @@ export const cases: CaseStudy[] = [
       ],
     },
     stack: ["Node.js", "NestJS", "TypeScript", "React", "Oracle", "PL/SQL", "Jest", "Cypress", "Snyk", "Jenkins", "Nomad", "Consul"],
+  },
+  {
+    slug: "erika-spa-nails",
+    category: "fullstack",
+    company: "Erika Spa Nails",
+    period: "2026",
+    title: { en: "Online booking for a nail salon", es: "Reservas online para un salón de uñas" },
+    tagline: {
+      en: "Choose a service, pick a time and manage your appointments without a password.",
+      es: "Elegir servicio, reservar hora y gestionar las citas sin contraseña.",
+    },
+    role: { en: "Web Developer", es: "Desarrolladora web" },
+    problem: {
+      en: "Erika Spa Nails is a nail salon in Palmira, Venezuela. It needed a website where clients can see each service with its price and duration, and book an appointment on their own in a couple of minutes.",
+      es: "Erika Spa Nails es un salón de uñas en Palmira, Venezuela. Necesitaba una web en la que las clientas pudieran ver cada servicio con su precio y duración, y reservar cita por su cuenta en un par de minutos.",
+    },
+    did: {
+      en: [
+        "Built the website with Next.js and React.",
+        "Created a four-step booking flow with a service catalog filtered by type, showing prices and approximate durations.",
+        "Connected bookings to the salon's Google Calendar, with a confirmation email and a reminder the day before.",
+        "Added a \"My appointments\" area that clients open with a link sent to their email, with no password.",
+      ],
+      es: [
+        "Desarrollé la web con Next.js y React.",
+        "Creé una reserva en cuatro pasos, con un catálogo de servicios filtrable por tipo que muestra precios y duraciones aproximadas.",
+        "Conecté las reservas con el Google Calendar del salón, con un email de confirmación y un recordatorio el día antes.",
+        "Añadí una zona «Mis citas» a la que se entra con un enlace enviado por email, sin contraseña.",
+      ],
+    },
+    stack: ["Next.js", "React", "Google Calendar", "Gmail"],
+    website: "soon",
   },
   {
     slug: "label-generator",

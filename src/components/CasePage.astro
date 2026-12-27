@@ -24,6 +24,20 @@ const other: Lang = lang === "en" ? "es" : "en";
     <dl class="card mt-8 grid gap-4 p-5 sm:grid-cols-2">
       <div><dt class="text-xs font-semibold uppercase text-muted">{t.role_}</dt><dd class="font-medium">{c.role[lang]}</dd></div>
       <div><dt class="text-xs font-semibold uppercase text-muted">{lang === "en" ? "Company" : "Empresa"}</dt><dd class="font-medium">{c.company}</dd></div>
+      {
+        c.website && (
+          <div>
+            <dt class="text-xs font-semibold uppercase text-muted">{t.website}</dt>
+            <dd class="font-medium">
+              {c.website === "soon" ? (
+                t.comingSoon
+              ) : (
+                <a href={c.website} target="_blank" rel="noopener noreferrer" class="text-brand hover:underline">{t.visitWebsite}</a>
+              )}
+            </dd>
+          </div>
+        )
+      }
     </dl>
 
     <h2 class="mt-10 text-xl font-bold">{t.problem}</h2>
