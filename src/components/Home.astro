@@ -15,6 +15,16 @@ const skillRows = [
   { name: t.languages, items: languages.map((l) => l[lang].replace(" · ", " (") + ")") },
 ];
 
+const degrees = education.filter((e) => e.degree);
+const certs = education.filter((e) => !e.degree);
+const toneClass = {
+  brand: "bg-brand-soft text-brand-dark",
+  amber: "bg-amber-50 text-amber-700",
+  violet: "bg-violet-50 text-violet-700",
+  rose: "bg-rose-50 text-rose-700",
+} as const;
+const tagClass = "rounded-lg border border-line px-2.5 py-0.5 text-sm";
+
 const channels = [
   { icon: "mail" as const, name: site.email, href: `mailto:${site.email}` },
   { icon: "linkedin" as const, name: "LinkedIn", href: site.linkedin },
@@ -92,17 +102,41 @@ const channels = [
   <MigrationCard lang={lang} />
 </Section>
 
-<Section id="education" title={t.educationTitle}>
-  <ul class="rows">
-    {
-      education.map((e) => (
-        <li class="row">
-          <p class="text-muted">{e.date[lang]}</p>
-          <div>
-            <h3 class="font-semibold">{e.title[lang]}</h3>
-            <p>{e.issuer}</p>
-            <p class="mt-1 text-muted">{e.description[lang]}</p>
+<Section id="education" title={t.educationTitle} intro={t.educationCount} wide>
+  {
+    degrees.map((e) => (
+      <article class="mb-5 flex flex-col gap-5 rounded-2xl border border-brand/40 bg-brand-soft p-6 sm:flex-row sm:gap-6 sm:p-8">
+        <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand text-white"><Icon name="graduation" class="size-8" /></span>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 font-semibold text-brand-dark">
+            <p>{t.universityDegree}</p>
+            <p class="text-base">{e.issuer}, {e.date[lang]}</p>
           </div>
+          <h3 class="mt-1 font-display text-2xl font-bold tracking-tight">{e.title[lang]}</h3>
+          <p class="mt-2">{e.description[lang]}</p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {e.tags.map((tag) => <li class={`${tagClass} bg-white`}>{label(tag, lang)}</li>)}
+          </ul>
+        </div>
+      </article>
+    ))
+  }
+  <ul class="grid gap-5 md:grid-cols-3">
+    {
+      certs.map((e) => (
+        <li class="flex flex-col rounded-2xl border border-line p-5">
+          <div class="flex items-center gap-3">
+            <span class={`grid size-10 shrink-0 place-items-center rounded-xl ${toneClass[e.tone]}`}><Icon name="award" class="size-5" /></span>
+            <div class="min-w-0 text-[15px] leading-snug">
+              <p class="font-semibold">{e.issuer}</p>
+              <p class="text-muted">{e.date[lang]}</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold leading-snug">{e.title[lang]}</h3>
+          <p class="mt-2 text-base text-muted">{e.description[lang]}</p>
+          <ul class="mt-auto flex flex-wrap gap-2 pt-4">
+            {e.tags.map((tag) => <li class={`${tagClass} bg-paper`}>{label(tag, lang)}</li>)}
+          </ul>
         </li>
       ))
     }

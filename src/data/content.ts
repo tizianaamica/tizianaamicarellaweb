@@ -53,6 +53,8 @@ export const ui = {
     categories: { backend: "Backend", fullstack: "Full-stack" },
     skillsTitle: "Skills",
     educationTitle: "Education & certificates",
+    educationCount: "1 university degree and 3 certificates",
+    universityDegree: "University degree",
     greeting: "Hi, I'm Tiziana!",
     contactTitle: "Contact",
     contactIntro:
@@ -119,6 +121,8 @@ export const ui = {
     categories: { backend: "Backend", fullstack: "Full-stack" },
     skillsTitle: "Habilidades",
     educationTitle: "Formación y certificados",
+    educationCount: "1 carrera universitaria y 3 certificados",
+    universityDegree: "Carrera universitaria",
     greeting: "¡Hola, soy Tiziana!",
     contactTitle: "Contacto",
     contactIntro:
@@ -407,6 +411,10 @@ export interface Cert {
   date: L<string>;
   title: L<string>;
   description: L<string>;
+  tags: Label[];
+  tone: "brand" | "amber" | "violet" | "rose";
+  /** University degree: shown first, in its own highlighted card. */
+  degree?: true;
 }
 
 export const education: Cert[] = [
@@ -418,6 +426,9 @@ export const education: Cert[] = [
       en: "Universidad Nacional Experimental del Táchira. Strong base in algorithms, databases and software design.",
       es: "Universidad Nacional Experimental del Táchira. Base sólida en algoritmos, bases de datos y diseño de software.",
     },
+    tags: [{ en: "Software Engineering", es: "Ingeniería de software" }, { en: "Databases", es: "Bases de datos" }],
+    tone: "brand",
+    degree: true,
   },
   {
     issuer: "Platzi",
@@ -427,6 +438,8 @@ export const education: Cert[] = [
       en: "Frontend and backend path: JavaScript, Node.js, APIs and modern tooling.",
       es: "Ruta de frontend y backend: JavaScript, Node.js, APIs y herramientas modernas.",
     },
+    tags: ["JavaScript", "Node.js", "Web"],
+    tone: "amber",
   },
   {
     issuer: "freeCodeCamp",
@@ -436,6 +449,8 @@ export const education: Cert[] = [
       en: "Certification on Node.js, Express, data modeling and REST APIs.",
       es: "Certificación de Node.js, Express, modelado de datos y APIs REST.",
     },
+    tags: ["Node.js", "Express", { en: "REST APIs", es: "APIs REST" }],
+    tone: "violet",
   },
   {
     issuer: "Vitae Consultores",
@@ -445,6 +460,8 @@ export const education: Cert[] = [
       en: "Clear communication, feedback and teamwork in software teams.",
       es: "Comunicación clara, feedback y trabajo en equipo en equipos de software.",
     },
+    tags: ["Soft skills", { en: "Teamwork", es: "Trabajo en equipo" }],
+    tone: "rose",
   },
 ];
 
