@@ -31,7 +31,7 @@ export const ui = {
     metaDescription:
       "Backend and full-stack developer in A Coruña (Spain). Node.js, TypeScript, NestJS and React. I modernize legacy systems without breaking what already works.",
     skip: "Skip to content",
-    nav: { experience: "Experience", projects: "Projects", skills: "Skills", education: "Education", contact: "Contact" },
+    nav: { experience: "Experience", projects: "Projects", skills: "Tech stack", education: "Education", contact: "Contact" },
     role: "Backend & Full-Stack Developer (Node.js)",
     location: "A Coruña, Spain · On-site, hybrid or remote",
     available: "Available now",
@@ -56,7 +56,7 @@ export const ui = {
     projectsIntro:
       "Work I have done outside my jobs.",
     categories: { backend: "Backend", fullstack: "Full-stack" },
-    skillsTitle: "Skills",
+    skillsTitle: "Tech stack",
     educationTitle: "Education & certificates",
     educationCount: "1 university degree and 3 certificates",
     universityDegree: "University degree",
@@ -107,7 +107,7 @@ export const ui = {
     metaDescription:
       "Desarrolladora backend y full-stack en A Coruña. Node.js, TypeScript, NestJS y React. Modernizo sistemas legacy sin romper lo que ya funciona.",
     skip: "Saltar al contenido",
-    nav: { experience: "Experiencia", projects: "Proyectos", skills: "Habilidades", education: "Formación", contact: "Contacto" },
+    nav: { experience: "Experiencia", projects: "Proyectos", skills: "Tecnologías", education: "Formación", contact: "Contacto" },
     role: "Desarrolladora Backend y Full-Stack (Node.js)",
     location: "A Coruña · Presencial, híbrido o remoto",
     available: "Disponible ya",
@@ -132,7 +132,7 @@ export const ui = {
     projectsIntro:
       "Trabajos que he hecho fuera de mis empleos.",
     categories: { backend: "Backend", fullstack: "Full-stack" },
-    skillsTitle: "Habilidades",
+    skillsTitle: "Tecnologías",
     educationTitle: "Formación y certificados",
     educationCount: "1 carrera universitaria y 3 certificados",
     universityDegree: "Carrera universitaria",

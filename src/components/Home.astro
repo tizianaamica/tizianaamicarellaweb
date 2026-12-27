@@ -10,10 +10,7 @@ import { site, ui, paths, experience, jobCases, projects, skills, education, lan
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 
-const skillRows = [
-  ...skills.map((g) => ({ name: g.group[lang], items: g.items.map((i) => label(i, lang)) })),
-  { name: t.languages, items: languages.map((l) => l[lang].replace(" · ", " (") + ")") },
-];
+const skillRows = skills.map((g) => ({ name: g.group[lang], items: g.items.map((i) => label(i, lang)) }));
 
 const degrees = education.filter((e) => e.degree);
 const certs = education.filter((e) => !e.degree);
@@ -153,6 +150,12 @@ const channels = [
       ))
     }
   </ul>
+  <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+    <h3 class="font-display text-lg font-bold">{t.languages}</h3>
+    <ul class="flex flex-wrap gap-2">
+      {languages.map((l) => <li class="rounded-lg border border-line bg-paper px-3 py-1 text-[15px]">{l[lang].replace(" · ", " (")})</li>)}
+    </ul>
+  </div>
 </Section>
 
 <Section id="contact" title={t.contactTitle} intro={t.contactIntro} wide band>
