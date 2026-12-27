@@ -1,17 +1,19 @@
 ---
 import Icon from "./Icon.astro";
 import { site, ui, type Lang } from "../data/content";
-interface Props { lang: Lang; solid?: boolean }
-const { lang, solid = false } = Astro.props;
+const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const base = solid
-  ? "bg-brand text-white border-brand"
-  : "bg-white text-ink border-line";
-const seg = solid ? "border-white/30 hover:bg-brand-dark" : "border-line hover:bg-brand-soft hover:text-brand";
+// The main part downloads the CV in the page's language; ES and EN choose one.
+const seg = "grid min-w-13 place-items-center border-l border-white/35 px-3 text-base transition hover:bg-brand-dark";
 ---
 
-<div class={`inline-flex items-stretch overflow-hidden rounded-xl border text-sm font-semibold ${base}`} role="group" aria-label={t.downloadCv}>
-  <span class="inline-flex items-center gap-2 px-4 py-2.5"><Icon name="file" /> {t.downloadCv}</span>
-  <a class={`grid place-items-center border-l px-3 font-mono text-xs ${seg}`} href={site.cv.es} download title={t.cvEs} aria-label={t.cvEs}>ES</a>
-  <a class={`grid place-items-center border-l px-3 font-mono text-xs ${seg}`} href={site.cv.en} download title={t.cvEn} aria-label={t.cvEn}>EN</a>
+<div class="inline-flex min-h-13 items-stretch overflow-hidden rounded-xl bg-brand font-semibold text-white shadow-lg shadow-brand/25" role="group" aria-label={t.downloadCv}>
+  <a class="cv inline-flex items-center gap-2 px-5 text-lg transition hover:bg-brand-dark" href={site.cv[lang]} download><Icon name="file" class="size-6" /> {t.downloadCv}</a>
+  <a class={`cv ${seg}`} href={site.cv.es} download title={t.cvEs} aria-label={`ES, ${t.cvEs}`}>ES</a>
+  <a class={`cv ${seg}`} href={site.cv.en} download title={t.cvEn} aria-label={`EN, ${t.cvEn}`}>EN</a>
 </div>
+
+<style>
+  /* The group clips its corners, so the focus ring goes inside. */
+  .cv:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+</style>

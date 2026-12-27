@@ -11,6 +11,7 @@ export const site = {
   linkedin: "https://linkedin.com/in/tizianaamica",
   github: "https://github.com/tizianaamica",
   photo: "/tiziana-amicarella.jpg",
+  photoSmall: "/tiziana-amicarella-600.webp",
   cv: {
     en: "/cv/tizianaamicarella-cv-en.pdf",
     es: "/cv/tizianaamicarella-cv-es.pdf",
@@ -19,6 +20,7 @@ export const site = {
 
 export const paths = {
   home: { en: "/", es: "/es/" },
+  privacy: { en: "/privacy/", es: "/es/privacidad/" },
   project: (lang: Lang, slug: string) =>
     lang === "en" ? `/projects/${slug}/` : `/es/proyectos/${slug}/`,
 };
@@ -29,14 +31,15 @@ export const ui = {
     metaDescription:
       "Backend and full-stack developer in A Coruña (Spain). Node.js, TypeScript, NestJS and React. I modernize legacy systems without breaking what already works.",
     skip: "Skip to content",
-    nav: { home: "Home", experience: "Experience", projects: "Case studies", skills: "Skills", contact: "Contact" },
+    nav: { experience: "Experience", projects: "Projects", skills: "Tech stack", education: "Education", contact: "Contact" },
     role: "Backend & Full-Stack Developer (Node.js)",
     location: "A Coruña, Spain · On-site, hybrid or remote",
     available: "Available now",
+    cardHint: "Backend · Full-stack · Node.js",
     headline: "I modernize legacy systems without breaking what already works.",
     intro:
       "Since 2021 I have built and maintained production software: a sports-activity platform, a digital label generator and an airline HR platform with more than 50 microservices. I move business logic from old code to Node.js/NestJS and React, with tests and up-to-date dependencies.",
-    ctaProjects: "See case studies",
+    ctaExperience: "See my experience",
     ctaContact: "Let's talk",
     migration: {
       title: "What I do, in one diagram",
@@ -44,27 +47,22 @@ export const ui = {
       after: "After",
       legacy: ["PL/SQL procedures", "Logic hidden in the database", "Hard to test"],
       modern: ["NestJS microservices", "React interfaces", "Jest tests · Snyk · CI/CD"],
-      hint: "Hover or tap to migrate",
     },
     experienceTitle: "Experience",
-    experienceEyebrow: "2021 → 2026",
-    projectsTitle: "Case studies",
-    projectsEyebrow: "Real work, explained",
+    experienceIntro:
+      "The code is private, so each case explains the problem, what I did and the stack.",
+    readCase: "Read the case:",
+    projectsTitle: "Projects",
     projectsIntro:
-      "Products I have worked on. The code is private, so each case explains the problem, what I did and the stack.",
-    filters: { all: "All", backend: "Backend", fullstack: "Full-stack" },
-    readCase: "Read the case",
-    skillsTitle: "Skills",
-    skillsEyebrow: "Toolbox",
+      "Work I have done outside my jobs.",
+    categories: { backend: "Backend", fullstack: "Full-stack" },
+    skillsTitle: "Tech stack",
     educationTitle: "Education & certificates",
+    universityDegree: "University degree",
     greeting: "Hi, I'm Tiziana!",
-    timelineTitle: "Timeline",
-    count: { cases: "case studies", certs: "certificates", channels: "channels" },
-    channels: { connect: "Connect", code: "View code", write: "Write" },
-    cardHint: "Backend · Full-stack",
-    menu: "Menu",
     contactTitle: "Contact",
     contactEyebrow: "Let's work together",
+    channels: { connect: "Connect", code: "View code", write: "Write" },
     contactIntro:
       "I am looking for a backend or full-stack role with Node.js and TypeScript. Write to me and I will answer soon.",
     downloadCv: "Download CV",
@@ -82,18 +80,25 @@ export const ui = {
       sending: "Sending...",
       sent: "Message sent!",
       error: "Could not send. Email me at tizianaamicarella.tag@gmail.com",
+      empty: "Please fill in your name and message.",
       wrongCaptcha: "The math result is incorrect.",
     },
-    back: "Back to case studies",
+    backToExperience: "Back to experience",
+    backToProjects: "Back to projects",
+    readProject: "See the project",
     problem: "The problem",
     whatIDid: "What I did",
     stack: "Stack",
     role_: "Role",
+    company: "Company",
+    period: "Dates",
+    type: "Type",
+    nextCase: "Next case",
+    languages: "Languages",
     website: "Website",
     visitWebsite: "Visit website",
     comingSoon: "Coming soon",
     footer: "Built with Astro and Tailwind CSS. No tracking cookies.",
-    switchLang: "ES",
     switchLangLabel: "Ver en español",
   },
   es: {
@@ -101,14 +106,15 @@ export const ui = {
     metaDescription:
       "Desarrolladora backend y full-stack en A Coruña. Node.js, TypeScript, NestJS y React. Modernizo sistemas legacy sin romper lo que ya funciona.",
     skip: "Saltar al contenido",
-    nav: { home: "Inicio", experience: "Experiencia", projects: "Casos de estudio", skills: "Habilidades", contact: "Contacto" },
+    nav: { experience: "Experiencia", projects: "Proyectos", skills: "Tecnologías", education: "Formación", contact: "Contacto" },
     role: "Desarrolladora Backend y Full-Stack (Node.js)",
     location: "A Coruña · Presencial, híbrido o remoto",
     available: "Disponible ya",
+    cardHint: "Backend · Full-stack · Node.js",
     headline: "Modernizo sistemas legacy sin romper lo que ya funciona.",
     intro:
       "Desde 2021 desarrollo y mantengo software en producción: una plataforma de actividades deportivas, un generador de etiquetas digitales y una plataforma de RR. HH. de una aerolínea con más de 50 microservicios. Llevo la lógica de negocio de código antiguo a Node.js/NestJS y React, con tests y dependencias al día.",
-    ctaProjects: "Ver casos de estudio",
+    ctaExperience: "Ver mi experiencia",
     ctaContact: "Hablemos",
     migration: {
       title: "Lo que hago, en un diagrama",
@@ -116,27 +122,22 @@ export const ui = {
       after: "Después",
       legacy: ["Procedimientos PL/SQL", "Lógica escondida en la base de datos", "Difícil de probar"],
       modern: ["Microservicios NestJS", "Interfaces en React", "Tests Jest · Snyk · CI/CD"],
-      hint: "Pasa el ratón o toca para migrar",
     },
     experienceTitle: "Experiencia",
-    experienceEyebrow: "2021 → 2026",
-    projectsTitle: "Casos de estudio",
-    projectsEyebrow: "Trabajo real, explicado",
+    experienceIntro:
+      "El código es privado, así que cada caso explica el problema, lo que hice y el stack.",
+    readCase: "Ver caso:",
+    projectsTitle: "Proyectos",
     projectsIntro:
-      "Productos en los que he trabajado. El código es privado, así que cada caso explica el problema, lo que hice y el stack.",
-    filters: { all: "Todos", backend: "Backend", fullstack: "Full-stack" },
-    readCase: "Leer el caso",
-    skillsTitle: "Habilidades",
-    skillsEyebrow: "Herramientas",
+      "Trabajos que he hecho fuera de mis empleos.",
+    categories: { backend: "Backend", fullstack: "Full-stack" },
+    skillsTitle: "Tecnologías",
     educationTitle: "Formación y certificados",
+    universityDegree: "Carrera universitaria",
     greeting: "¡Hola, soy Tiziana!",
-    timelineTitle: "Línea de tiempo",
-    count: { cases: "casos", certs: "certificados", channels: "canales" },
-    channels: { connect: "Conectar", code: "Ver código", write: "Escribir" },
-    cardHint: "Backend · Full-stack",
-    menu: "Menú",
     contactTitle: "Contacto",
     contactEyebrow: "Trabajemos juntos",
+    channels: { connect: "Conectar", code: "Ver código", write: "Escribir" },
     contactIntro:
       "Busco un puesto backend o full-stack con Node.js y TypeScript. Escríbeme y te respondo pronto.",
     downloadCv: "Descargar CV",
@@ -154,18 +155,25 @@ export const ui = {
       sending: "Enviando...",
       sent: "¡Mensaje enviado!",
       error: "No se pudo enviar. Escríbeme a tizianaamicarella.tag@gmail.com",
+      empty: "Escribe tu nombre y un mensaje.",
       wrongCaptcha: "El resultado matemático es incorrecto.",
     },
-    back: "Volver a los casos",
+    backToExperience: "Volver a la experiencia",
+    backToProjects: "Volver a los proyectos",
+    readProject: "Ver el proyecto",
     problem: "El problema",
     whatIDid: "Lo que hice",
     stack: "Stack",
     role_: "Rol",
+    company: "Empresa",
+    period: "Fechas",
+    type: "Tipo",
+    nextCase: "Siguiente caso",
+    languages: "Idiomas",
     website: "Web",
     visitWebsite: "Visitar la web",
     comingSoon: "Próximamente",
     footer: "Hecho con Astro y Tailwind CSS. Sin cookies de rastreo.",
-    switchLang: "EN",
     switchLangLabel: "View in English",
   },
 } as const;
@@ -406,6 +414,11 @@ export const cases: CaseStudy[] = [
   },
 ];
 
+/** Case studies from past jobs, in the same order as `experience`. */
+export const jobCases = experience.flatMap((j) => cases.filter((c) => c.slug === j.caseSlug));
+/** Work done outside those jobs: shown in the Projects section. */
+export const projects = cases.filter((c) => !jobCases.includes(c));
+
 export const skills: { group: L<string>; items: Label[] }[] = [
   { group: { en: "Backend & APIs", es: "Backend y APIs" }, items: ["Node.js", "TypeScript", "NestJS", "Express", { en: "REST APIs", es: "APIs REST" }, { en: "Microservices", es: "Microservicios" }, "Java / Spring Boot"] },
   { group: { en: "Frontend", es: "Frontend" }, items: ["React", "Remix", "Tailwind CSS", "HTML5", "Sass"] },
@@ -421,6 +434,8 @@ export interface Cert {
   description: L<string>;
   tags: Label[];
   tone: "brand" | "amber" | "violet" | "rose";
+  /** University degree: shown first, in its own highlighted card. */
+  degree?: true;
 }
 
 export const education: Cert[] = [
@@ -434,6 +449,7 @@ export const education: Cert[] = [
     },
     tags: [{ en: "Software Engineering", es: "Ingeniería de software" }, { en: "Databases", es: "Bases de datos" }],
     tone: "brand",
+    degree: true,
   },
   {
     issuer: "Platzi",

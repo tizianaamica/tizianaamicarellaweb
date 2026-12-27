@@ -1,6 +1,6 @@
 ---
 // Small inline SVG icon set (no external icon font).
-interface Props { name: "linkedin" | "github" | "mail" | "file" | "arrow-down" | "arrow-up-right" | "send" | "award" | "pin"; class?: string }
+interface Props { name: "linkedin" | "github" | "mail" | "file" | "arrow-down" | "arrow-up-right" | "send" | "award" | "graduation" | "pin"; class?: string }
 const { name, class: cls = "size-4" } = Astro.props;
 ---
 
@@ -27,6 +27,9 @@ const { name, class: cls = "size-4" } = Astro.props;
 )}
 {name === "award" && (
   <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
+)}
+{name === "graduation" && (
+  <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 1.5 9.5 12 15l10.5-5.5L12 4Z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22.5 9.5V16"/></svg>
 )}
 {name === "pin" && (
   <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
