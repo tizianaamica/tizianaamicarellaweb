@@ -31,7 +31,7 @@ export const ui = {
     metaDescription:
       "Backend and full-stack developer in A Coruña (Spain). Node.js, TypeScript, NestJS and React. I modernize legacy systems without breaking what already works.",
     skip: "Skip to content",
-    nav: { experience: "Experience", projects: "Case studies", skills: "Skills", education: "Education", contact: "Contact" },
+    nav: { experience: "Experience", projects: "Projects", skills: "Skills", education: "Education", contact: "Contact" },
     role: "Backend & Full-Stack Developer (Node.js)",
     location: "A Coruña, Spain · On-site, hybrid or remote",
     available: "Available now",
@@ -39,7 +39,7 @@ export const ui = {
     headline: "I modernize legacy systems without breaking what already works.",
     intro:
       "Since 2021 I have built and maintained production software: a sports-activity platform, a digital label generator and an airline HR platform with more than 50 microservices. I move business logic from old code to Node.js/NestJS and React, with tests and up-to-date dependencies.",
-    ctaProjects: "See case studies",
+    ctaExperience: "See my experience",
     ctaContact: "Let's talk",
     migration: {
       title: "What I do, in one diagram",
@@ -49,9 +49,12 @@ export const ui = {
       modern: ["NestJS microservices", "React interfaces", "Jest tests · Snyk · CI/CD"],
     },
     experienceTitle: "Experience",
-    projectsTitle: "Case studies",
+    experienceIntro:
+      "The code is private, so each case explains the problem, what I did and the stack.",
+    readCase: "Read the case:",
+    projectsTitle: "Projects",
     projectsIntro:
-      "Products I have worked on. The code is private, so each case explains the problem, what I did and the stack.",
+      "Work I have done outside my jobs.",
     categories: { backend: "Backend", fullstack: "Full-stack" },
     skillsTitle: "Skills",
     educationTitle: "Education & certificates",
@@ -81,7 +84,9 @@ export const ui = {
       empty: "Please fill in your name and message.",
       wrongCaptcha: "The math result is incorrect.",
     },
-    back: "Back to case studies",
+    backToExperience: "Back to experience",
+    backToProjects: "Back to projects",
+    readProject: "See the project",
     problem: "The problem",
     whatIDid: "What I did",
     stack: "Stack",
@@ -102,7 +107,7 @@ export const ui = {
     metaDescription:
       "Desarrolladora backend y full-stack en A Coruña. Node.js, TypeScript, NestJS y React. Modernizo sistemas legacy sin romper lo que ya funciona.",
     skip: "Saltar al contenido",
-    nav: { experience: "Experiencia", projects: "Casos de estudio", skills: "Habilidades", education: "Formación", contact: "Contacto" },
+    nav: { experience: "Experiencia", projects: "Proyectos", skills: "Habilidades", education: "Formación", contact: "Contacto" },
     role: "Desarrolladora Backend y Full-Stack (Node.js)",
     location: "A Coruña · Presencial, híbrido o remoto",
     available: "Disponible ya",
@@ -110,7 +115,7 @@ export const ui = {
     headline: "Modernizo sistemas legacy sin romper lo que ya funciona.",
     intro:
       "Desde 2021 desarrollo y mantengo software en producción: una plataforma de actividades deportivas, un generador de etiquetas digitales y una plataforma de RR. HH. de una aerolínea con más de 50 microservicios. Llevo la lógica de negocio de código antiguo a Node.js/NestJS y React, con tests y dependencias al día.",
-    ctaProjects: "Ver casos de estudio",
+    ctaExperience: "Ver mi experiencia",
     ctaContact: "Hablemos",
     migration: {
       title: "Lo que hago, en un diagrama",
@@ -120,9 +125,12 @@ export const ui = {
       modern: ["Microservicios NestJS", "Interfaces en React", "Tests Jest · Snyk · CI/CD"],
     },
     experienceTitle: "Experiencia",
-    projectsTitle: "Casos de estudio",
+    experienceIntro:
+      "El código es privado, así que cada caso explica el problema, lo que hice y el stack.",
+    readCase: "Ver caso:",
+    projectsTitle: "Proyectos",
     projectsIntro:
-      "Productos en los que he trabajado. El código es privado, así que cada caso explica el problema, lo que hice y el stack.",
+      "Trabajos que he hecho fuera de mis empleos.",
     categories: { backend: "Backend", fullstack: "Full-stack" },
     skillsTitle: "Habilidades",
     educationTitle: "Formación y certificados",
@@ -152,7 +160,9 @@ export const ui = {
       empty: "Escribe tu nombre y un mensaje.",
       wrongCaptcha: "El resultado matemático es incorrecto.",
     },
-    back: "Volver a los casos",
+    backToExperience: "Volver a la experiencia",
+    backToProjects: "Volver a los proyectos",
+    readProject: "Ver el proyecto",
     problem: "El problema",
     whatIDid: "Lo que hice",
     stack: "Stack",
@@ -405,6 +415,11 @@ export const cases: CaseStudy[] = [
     stack: ["Java", "Spring MVC", "Spring Data", "Spring Security", "PostgreSQL", "Hibernate", "JUnit", "Mockito"],
   },
 ];
+
+/** Case studies from past jobs, in the same order as `experience`. */
+export const jobCases = experience.flatMap((j) => cases.filter((c) => c.slug === j.caseSlug));
+/** Work done outside those jobs: shown in the Projects section. */
+export const projects = cases.filter((c) => !jobCases.includes(c));
 
 export const skills: { group: L<string>; items: Label[] }[] = [
   { group: { en: "Backend & APIs", es: "Backend y APIs" }, items: ["Node.js", "TypeScript", "NestJS", "Express", { en: "REST APIs", es: "APIs REST" }, { en: "Microservices", es: "Microservicios" }, "Java / Spring Boot"] },

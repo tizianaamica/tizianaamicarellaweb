@@ -34,7 +34,6 @@
   .legal h2 { @apply mt-8 font-display text-xl font-bold; }
   .legal p { @apply mt-2; }
   .legal .date { @apply text-muted; }
-  .case { @apply py-6; }
   .rows > :first-child { @apply pt-0; }
   .rows > :last-child { @apply pb-0; }
 }

@@ -1,11 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
-import { ui, paths, site, cases, type Lang, type CaseStudy } from "../data/content";
+import { ui, paths, site, jobCases, projects, type Lang, type CaseStudy } from "../data/content";
 
 const { lang, c } = Astro.props as { lang: Lang; c: CaseStudy };
 const t = ui[lang];
 const other: Lang = lang === "en" ? "es" : "en";
-const next = cases[(cases.findIndex((x) => x.slug === c.slug) + 1) % cases.length];
+const isProject = projects.includes(c);
+const back = isProject
+  ? { href: `${paths.home[lang]}#projects`, text: t.backToProjects }
+  : { href: `${paths.home[lang]}#experience`, text: t.backToExperience };
+// "Next" stays within the same group: jobs or projects.
+const group = isProject ? projects : jobCases;
+const next = group.length > 1 ? group[(group.indexOf(c) + 1) % group.length] : undefined;
 ---
 
 <Base
@@ -15,7 +21,7 @@ const next = cases[(cases.findIndex((x) => x.slug === c.slug) + 1) % cases.lengt
   altPath={paths.project(other, c.slug)}
 >
   <article class="wrap py-10 lg:py-14">
-    <a href={`${paths.home[lang]}#projects`} class="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">← {t.back}</a>
+    <a href={back.href} class="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">← {back.text}</a>
     <h1 class="mt-6 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-balance sm:text-5xl" transition:name={`case-title-${c.slug}`}>
       {c.title[lang]}
     </h1>
@@ -56,10 +62,14 @@ const next = cases[(cases.findIndex((x) => x.slug === c.slug) + 1) % cases.lengt
     </div>
 
     <div class="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
-      <a href={paths.project(lang, next.slug)} class="group">
-        <span class="block text-base text-muted">{t.nextCase}</span>
-        <span class="font-display text-xl font-bold group-hover:text-brand">{next.title[lang]} →</span>
-      </a>
+      {next ? (
+        <a href={paths.project(lang, next.slug)} class="group">
+          <span class="block text-base text-muted">{t.nextCase}</span>
+          <span class="font-display text-xl font-bold group-hover:text-brand">{next.title[lang]} →</span>
+        </a>
+      ) : (
+        <a href={back.href} class="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">← {back.text}</a>
+      )}
       <a href={`${paths.home[lang]}#contact`} class="btn-primary">{t.ctaContact}</a>
     </div>
   </article>

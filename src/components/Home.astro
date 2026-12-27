@@ -5,7 +5,7 @@ import Section from "./Section.astro";
 import ProfileCard from "./ProfileCard.astro";
 import CvButton from "./CvButton.astro";
 import Icon from "./Icon.astro";
-import { site, ui, paths, experience, cases, skills, education, languages, label, type Lang } from "../data/content";
+import { site, ui, paths, experience, jobCases, projects, skills, education, languages, label, type Lang } from "../data/content";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -43,11 +43,59 @@ const channels = [
       <p class="mt-4 max-w-prose text-muted">{t.intro}</p>
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <CvButton lang={lang} />
-        <a href="#projects" class="inline-flex min-h-11 items-center font-semibold hover:text-brand">{t.ctaProjects} →</a>
+        <a href="#experience" class="inline-flex min-h-11 items-center font-semibold hover:text-brand">{t.ctaExperience} →</a>
       </div>
     </div>
   </section>
 </div>
+
+<Section id="experience" title={t.experienceTitle} intro={t.experienceIntro}>
+  <ol class="rows">
+    {
+      experience.map((j) => {
+        const c = jobCases.find((x) => x.slug === j.caseSlug);
+        return (
+          <li class="row">
+            <p class="text-muted">{j.period}</p>
+            <div>
+              <h3 class="font-display text-xl font-bold">{j.company}</h3>
+              <p class="font-semibold text-brand">{j.role[lang]}</p>
+              <p class="mt-2">{j.summary[lang]}</p>
+              {c && (
+                <a href={paths.project(lang, c.slug)} class="group mt-2 inline-flex min-h-11 items-center font-semibold hover:text-brand">
+                  <span>
+                    {t.readCase} <span class="underline decoration-brand/50 underline-offset-4 group-hover:decoration-brand">{c.title[lang]}</span>&nbsp;→
+                  </span>
+                </a>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ol>
+  <MigrationCard lang={lang} />
+</Section>
+
+<Section id="projects" title={t.projectsTitle} intro={t.projectsIntro}>
+  <ul class="space-y-5">
+    {
+      projects.map((c) => (
+        <li>
+          <a href={paths.project(lang, c.slug)} class="group block rounded-2xl border border-line p-6 transition hover:border-brand sm:p-8">
+            <p class="text-base text-muted">{c.company}, {c.period}{c.website === "soon" && ` (${t.website.toLowerCase()}: ${t.comingSoon.toLowerCase()})`}</p>
+            <h3 class="mt-1 font-display text-2xl font-bold tracking-tight group-hover:text-brand" transition:name={`case-title-${c.slug}`}>{c.title[lang]}</h3>
+            <p class="mt-2">{c.tagline[lang]}</p>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {c.stack.map((x) => <li class={`${tagClass} bg-paper`}>{x}</li>)}
+            </ul>
+            <p class="mt-5 font-semibold text-brand">{t.readProject} →</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
 
 <Section id="skills" title={t.skillsTitle}>
   <dl class="rows">
@@ -64,42 +112,6 @@ const channels = [
       ))
     }
   </dl>
-</Section>
-
-<Section id="experience" title={t.experienceTitle}>
-  <ol class="rows">
-    {
-      experience.map((j) => (
-        <li class="row">
-          <p class="text-muted">{j.period}</p>
-          <div>
-            <h3 class="font-semibold">{j.company}</h3>
-            <p class="text-muted">{j.role[lang]}</p>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
-</Section>
-
-<Section id="projects" title={t.projectsTitle} intro={t.projectsIntro}>
-  <ul class="rows">
-    {
-      cases.map((c) => (
-        <li class="case">
-          <a href={paths.project(lang, c.slug)} class="group flex items-start justify-between gap-6">
-            <div class="min-w-0">
-              <h3 class="font-display text-xl font-bold group-hover:text-brand" transition:name={`case-title-${c.slug}`}>{c.title[lang]}</h3>
-              <p class="mt-1.5">{c.tagline[lang]}</p>
-              <p class="mt-2 text-base text-muted">{c.company}, {c.period}{c.website === "soon" && ` (${t.website.toLowerCase()}: ${t.comingSoon.toLowerCase()})`}</p>
-            </div>
-            <Icon name="arrow-up-right" class="mt-1.5 size-5 shrink-0 rotate-45 text-brand transition group-hover:translate-x-1" />
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-  <MigrationCard lang={lang} />
 </Section>
 
 <Section id="education" title={t.educationTitle} intro={t.educationCount} wide>
