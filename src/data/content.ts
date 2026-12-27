@@ -319,7 +319,7 @@ export const cases: CaseStudy[] = [
       ],
     },
     stack: ["Next.js", "React", "Google Calendar", "Gmail"],
-    website: "soon",
+    website: "https://erika-spa-nails.netlify.app",
   },
   {
     slug: "label-generator",
